@@ -1,0 +1,12 @@
+# CP3: LoRA "syn" model evaluated on Advising (same protocol as cp3_adv_*).
+defaults:
+  - base
+  - data/advising
+  - prompt/zero_shot_fence_advising
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp3_advising_common
+  - model/gpu/qwen2.5-coder-1.5b
+
+run_name: cp3_ft_syn_adv_qwen2.5-coder-1.5b
+model: {adapter_path: results/ft_lora_syn_qwen2.5-coder-1.5b/adapter}

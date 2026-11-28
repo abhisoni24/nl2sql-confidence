@@ -1,0 +1,45 @@
+{
+  "n_questions": 2823,
+  "accuracy": 0.0,
+  "n_clean_correct_pairs": 0,
+  "n_flips": 0,
+  "n_groups_with_pairs": 0,
+  "len_only": {
+    "auroc": NaN
+  },
+  "p_gm": {
+    "flip_auroc": NaN,
+    "ci": [
+      NaN,
+      NaN
+    ]
+  },
+  "p_min": {
+    "flip_auroc": NaN,
+    "ci": [
+      NaN,
+      NaN
+    ]
+  },
+  "seq_logprob": {
+    "flip_auroc": NaN,
+    "ci": [
+      NaN,
+      NaN
+    ]
+  },
+  "neg_entropy": {
+    "flip_auroc": NaN,
+    "ci": [
+      NaN,
+      NaN
+    ]
+  },
+  "probe_lr_xfer": {
+    "flip_auroc": NaN,
+    "ci": [
+      NaN,
+      NaN
+    ]
+  }
+}

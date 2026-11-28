@@ -1,0 +1,18 @@
+# CP3 second dataset: Advising (Finegan-Dollak et al., ACL 2018), from text2sql-data.
+# One gold SQL query per group of human paraphrases (Mechanical Turk, hand-checked).
+# Files pinned to commit 5050bad2 of github.com/jkkummerfeld/text2sql-data (CC-BY-4.0
+# for data/advising*), checksummed. See src/nl2sql_conf/text2sql_data.py for the
+# filling / pairing procedure and CP3_PLAN.md §2 for the design.
+data:
+  source: text2sql_data
+  name: advising
+  t2s_name: advising
+  base_url: https://raw.githubusercontent.com/jkkummerfeld/text2sql-data/5050bad2309a93636ea4788d3660c9202bf11e0e
+  sha256_json: ec8d6a2d570b1768b25ef51d2445bb599b537d9b3d802bf498513a70337599bd
+  sha256_db: 570411da7375de9ae67502226c11f90b4414d6c937f8e363ab1842e2f7330e1f
+  gold_timeout_s: 10
+  max_rewrites_per_query: 20   # example set = anchor + up to 20 rewrites per query
+  anchor_seed: 0               # which question of a group is the "original"
+  max_groups: null             # e.g. 40 for the pilot
+  n_shot: 0                    # few-shot fallback: held-out demo queries in the prompt
+  perturbation_sets: [advising_rows, advising_count, advising_boolean]  # for summaries

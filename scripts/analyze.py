@@ -135,6 +135,22 @@ def calibration(df: pd.DataFrame, spec: Spec) -> dict:
     return out
 
 
+def length_residual(df: pd.DataFrame, key: str) -> tuple[np.ndarray, np.ndarray]:
+    """Confidence with output length regressed out (CP3 length control).
+
+    Fit ``score ~ a + b * log(1 + n_tokens)`` by least squares on the clean questions,
+    then return (clean residual, perturbed residual). A Δ of residuals asks whether the
+    score moved more than the change in output length alone would predict.
+    """
+    xc, xp = np.log1p(df.n_tokens_c.to_numpy(float)), np.log1p(df.n_tokens_p.to_numpy(float))
+    yc, yp = df[f"{key}_c"].to_numpy(float), df[f"{key}_p"].to_numpy(float)
+    ok = ~(np.isnan(xc) | np.isnan(yc))
+    if ok.sum() < 3 or np.nanstd(xc[ok]) == 0:
+        return yc, yp
+    b, a = np.polyfit(xc[ok], yc[ok], 1)
+    return yc - (a + b * xc), yp - (a + b * xp)
+
+
 def flip_detection(df: pd.DataFrame, spec: Spec) -> dict:
     """Core test: among clean-correct pairs, does confidence drop when the rewrite fails?
 
@@ -164,11 +180,85 @@ def flip_detection(df: pd.DataFrame, spec: Spec) -> dict:
     # output gets longer. If output-length change alone predicts flips as well as
     # Δseq_logprob does, the seq_logprob signal is mostly a length effect.
     dlen = (base.n_tokens_p - base.n_tokens_c).to_numpy()
+    tol = spec.cfg.analysis.get("length_match_tol", 2)
+    matched = np.abs(dlen) <= tol
     out["length_control"] = {
         "mean_dlen_RR": float(np.nanmean(dlen[flip == 0])) if (flip == 0).any() else None,
         "mean_dlen_RW": float(np.nanmean(dlen[flip == 1])) if flip.any() else None,
         "auroc_flip_from_length_increase": M.auroc(dlen, flip),
+        "match_tol_tokens": tol, "n_matched": int(matched.sum()),
+        "n_flips_matched": int(flip[matched].sum()),
     }
+    # CP3: the same flip test after removing output length two ways.
+    #   resid    Δ of length-residualized scores (regression on log(1 + n_tokens))
+    #   matched  only pairs whose output lengths differ by at most `tol` tokens
+    for k in spec.metrics:
+        rc, rp = length_residual(df, k)
+        d_res = (rp - rc)[df.ok_c.to_numpy()]
+        out[k]["auroc_flip_len_resid"] = M.auroc(-d_res, flip)
+        out[k]["auroc_flip_len_matched"] = M.auroc(-base[f"d_{k}"].to_numpy()[matched],
+                                                   flip[matched])
+    return out
+
+
+def _risk_coverage(conf: np.ndarray, ok: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Coverage and selective risk when answering the top-k most confident, k = 1..N."""
+    keep = ~np.isnan(conf)
+    conf, ok = conf[keep], ok[keep].astype(float)
+    order = np.argsort(-conf, kind="stable")
+    err = np.cumsum(1 - ok[order])
+    k = np.arange(1, len(order) + 1)
+    return k / len(order), err / k
+
+
+def _threshold_for(conf: np.ndarray, ok: np.ndarray, target: float) -> float:
+    """Lowest threshold whose answered set has risk <= target (max coverage); NaN if none."""
+    keep = ~np.isnan(conf)
+    conf, ok = conf[keep], ok[keep].astype(float)
+    if conf.size == 0:
+        return float("nan")
+    order = np.argsort(-conf, kind="stable")
+    c, risk = conf[order], np.cumsum(1 - ok[order]) / np.arange(1, len(order) + 1)
+    # Only cut where the confidence value changes (all ties are in or out together).
+    boundary = np.append(c[1:] != c[:-1], True)
+    valid = np.flatnonzero(boundary & (risk <= target))
+    return float(c[valid[-1]]) if valid.size else float("nan")
+
+
+def _apply(conf: np.ndarray, ok: np.ndarray, t: float) -> dict:
+    keep = ~np.isnan(conf)
+    conf, ok = conf[keep], ok[keep].astype(float)
+    if np.isnan(t):
+        return {"coverage": 0.0, "risk": None}
+    sel = conf >= t
+    return {"coverage": float(sel.mean()),
+            "risk": float((1 - ok[sel]).mean()) if sel.any() else None}
+
+
+def selective(df: pd.DataFrame, spec: Spec) -> dict:
+    """CP3 selective prediction: risk-coverage and threshold transfer clean -> perturbed.
+
+    Clean side = each distinct clean question once; perturbed side = every perturbed
+    question. A threshold is chosen on clean for a target risk (the error rate among
+    answered questions), then applied unchanged to perturbed questions.
+    """
+    clean = df.drop_duplicates("q_c")
+    base_risk = 1 - clean.ok_c.mean()
+    targets = list(spec.cfg.analysis.get("risk_targets", [0.1, 0.2, 0.3]))
+    named = [(f"{t:.2f}", t) for t in targets] + [("half_base", base_risk / 2)]
+    out = {"n_clean": len(clean), "n_perturbed": len(df), "base_risk_clean": base_risk,
+           "base_risk_perturbed": 1 - df.ok_p.mean()}
+    for k in spec.metrics:
+        cc, oc = clean[f"{k}_c"].to_numpy(float), clean.ok_c.to_numpy()
+        cp, op = df[f"{k}_p"].to_numpy(float), df.ok_p.to_numpy()
+        res = {"aurc_clean": float(np.mean(_risk_coverage(cc, oc)[1])),
+               "aurc_perturbed": float(np.mean(_risk_coverage(cp, op)[1])), "transfer": {}}
+        for name, t in named:
+            thr = _threshold_for(cc, oc, t)
+            res["transfer"][name] = {"target": t, "threshold": thr,
+                                     "clean": _apply(cc, oc, thr),
+                                     "perturbed": _apply(cp, op, thr)}
+        out[k] = res
     return out
 
 
@@ -194,6 +284,27 @@ def bootstrap(df: pd.DataFrame, spec: Spec) -> dict:
     dlen = (base.n_tokens_p - base.n_tokens_c).to_numpy()
     out["auroc_flip_from_length_increase"] = M.bootstrap_ci(
         M.auroc, [dlen, flip], n, seed, groups=g_base)
+    for m in spec.metrics:                       # CP3 length-residualized flip AUROC
+        rc, rp = length_residual(df, m)
+        d_res = (rp - rc)[df.ok_c.to_numpy()]
+        out[f"auroc_flip_len_resid_{m}"] = M.bootstrap_ci(
+            lambda s_, y: M.auroc(-s_, y), [d_res, flip], n, seed, groups=g_base)
+    return out
+
+
+def per_set_cis(df: pd.DataFrame, spec: Spec) -> dict:
+    """CP3: cluster-bootstrap CI of the flip AUROC per perturbation set (small sets!)."""
+    keys = [k for k in spec.cfg.analysis.get("per_set_ci_metrics",
+                                             ["p_gm", "seq_logprob", "probe_lr"])
+            if k in spec.metrics]
+    out = {}
+    for name, g in df.groupby("set", sort=False):
+        base = g[g.ok_c]
+        flip = (~base.ok_p).to_numpy().astype(int)
+        grp = base[spec.cluster_key].to_numpy() if spec.cluster_key else None
+        out[name] = {k: M.bootstrap_ci(lambda s_, y: M.auroc(-s_, y),
+                                       [base[f"d_{k}"].to_numpy(), flip], spec.n_boot,
+                                       spec.cfg.seed, groups=grp) for k in keys}
     return out
 
 
@@ -311,6 +422,25 @@ def fig_conf_hist(df: pd.DataFrame, key: str, path) -> None:
     plt.close(fig)
 
 
+def fig_risk_coverage(df: pd.DataFrame, spec: Spec, path) -> None:
+    keys = [k for k in (spec.primary, "seq_len_lr", "probe_lr") if k in spec.metrics]
+    fig, axes = _figure(4.2 * len(keys), 3.8, ncols=len(keys))
+    clean = df.drop_duplicates("q_c")
+    for ax, k in zip(axes, keys):
+        for side, d, ok, color in (("clean", clean, "ok_c", CLEAN_C), ("perturbed", df, "ok_p", PERT_C)):
+            cov, risk = _risk_coverage(d[f"{k}_{side[0]}"].to_numpy(float), d[ok].to_numpy())
+            ax.plot(cov, risk, color=color, linewidth=2, label=side)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel("Coverage (share answered)", color=INK)
+        ax.set_title(k, loc="left", color=INK, fontsize=10)
+        ax.legend(frameon=False, fontsize=8, loc="upper left")
+    axes[0].set_ylabel("Risk (error rate among answered)", color=INK)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
 # --------------------------------------------------------------------------- #
 # Summary
 # --------------------------------------------------------------------------- #
@@ -400,6 +530,39 @@ def write_summary(res: dict, spec: Spec, path) -> None:
         b = block["flip_detection"]
         lines.append(f"| {name} | {b['n_clean_correct']} | {b['n_flips']} | "
                      f"{_f(b[k]['auroc_flip_from_delta'])} | {_f(b[k]['blind_spot_rate'])} |")
+    pci = res.get("per_set_ci", {})
+    if pci:
+        lines += ["", "Per-set flip AUROC 95% CIs (cluster bootstrap):", "",
+                  "| set | " + " | ".join(next(iter(pci.values())).keys()) + " |",
+                  "|---|" + "---|" * len(next(iter(pci.values()))) ]
+        for name, v in pci.items():
+            lines.append(f"| {name} | " + " | ".join(_ci(c) for c in v.values()) + " |")
+    lines += ["", "## 6. Length control (CP3)", "",
+              f"Length-matched pairs: |Δ output tokens| <= {lc.get('match_tol_tokens')} "
+              f"({lc.get('n_matched')} clean-correct pairs, {lc.get('n_flips_matched')} flips).",
+              "",
+              "| confidence | flip AUROC from −Δ | length-residualized [95% CI] | length-matched |",
+              "|---|---|---|---|"]
+    for m in spec.metrics:
+        v = fd[m]
+        lines.append(f"| {m} | {_f(v['auroc_flip_from_delta'])} | "
+                     f"{_f(v.get('auroc_flip_len_resid'))} {_ci(ci.get(f'auroc_flip_len_resid_{m}', (None, None)))} | "
+                     f"{_f(v.get('auroc_flip_len_matched'))} |")
+    sel = pooled.get("selective")
+    if sel:
+        lines += ["", "## 7. Selective prediction: threshold chosen on clean, applied to perturbed (CP3)", "",
+                  f"Base risk (error rate) clean {_f(sel['base_risk_clean'])}, perturbed "
+                  f"{_f(sel['base_risk_perturbed'])}. AURC = area under the risk-coverage curve (lower is better).",
+                  "",
+                  "| confidence | AURC clean | AURC perturbed | target risk | coverage clean | risk clean | coverage perturbed | risk perturbed |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for m in spec.metrics:
+            v = sel[m]
+            for name, t in v["transfer"].items():
+                lines.append(f"| {m} | {_f(v['aurc_clean'])} | {_f(v['aurc_perturbed'])} | "
+                             f"{name} ({_f(t['target'], 2)}) | {_f(t['clean']['coverage'])} | "
+                             f"{_f(t['clean']['risk'])} | {_f(t['perturbed']['coverage'])} | "
+                             f"{_f(t['perturbed']['risk'])} |")
     lines += ["", "Figures: `figures/`."]
     path.write_text("\n".join(lines) + "\n")
 
@@ -407,7 +570,8 @@ def write_summary(res: dict, spec: Spec, path) -> None:
 # --------------------------------------------------------------------------- #
 def analyze_block(df: pd.DataFrame, spec: Spec) -> dict:
     return {"robustness": robustness(df), "discrimination": discrimination(df, spec),
-            "calibration": calibration(df, spec), "flip_detection": flip_detection(df, spec)}
+            "calibration": calibration(df, spec), "flip_detection": flip_detection(df, spec),
+            "selective": selective(df, spec)}
 
 
 def _jsonable(o):
@@ -428,7 +592,8 @@ def run_spec(by_uid: dict, spec: Spec) -> None:
     res = {"label": spec.label,
            "per_set": {s: analyze_block(g, spec) for s, g in df.groupby("set", sort=False)},
            "pooled": analyze_block(df, spec),
-           "bootstrap": bootstrap(df, spec)}
+           "bootstrap": bootstrap(df, spec),
+           "per_set_ci": per_set_cis(df, spec)}
 
     (spec.out / "metrics.json").write_text(json.dumps(res, indent=2, default=_jsonable))
     df.to_csv(spec.out / "pairs_scored.csv", index=False)
@@ -436,6 +601,7 @@ def run_spec(by_uid: dict, spec: Spec) -> None:
     fig_reliability(res["pooled"]["calibration"], fig_dir / "fig2_reliability.png")
     fig_delta(df, spec.primary, fig_dir / "fig3_delta_confidence.png")
     fig_conf_hist(df, spec.primary, fig_dir / "fig4_confidence_hist.png")
+    fig_risk_coverage(df, spec, fig_dir / "fig5_risk_coverage.png")
     write_summary(res, spec, spec.out / "SUMMARY.md")
     log.info("[%s] wrote metrics.json, SUMMARY.md, figures to %s", spec.label, spec.out)
 

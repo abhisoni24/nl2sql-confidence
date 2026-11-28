@@ -120,8 +120,16 @@ def suite_db_files(root: Path, db_id: str) -> list[Path]:
     return ([original] if original in files else []) + [f for f in files if f != original]
 
 
+def is_t2s(cfg: DictConfig) -> bool:
+    """True for paraphrase-group datasets from text2sql-data (Advising, ATIS)."""
+    return cfg.data.get("source") == "text2sql_data"
+
+
 def db_path(cfg: DictConfig, db_id: str) -> Path:
-    """SQLite file for a Spider-dev database id."""
+    """SQLite file for a database id (Spider-dev for Dr.Spider; one file for text2sql-data)."""
+    if is_t2s(cfg):
+        from .text2sql_data import t2s_db_path
+        return t2s_db_path(cfg)
     base = repo_path(cfg.paths.raw_dir) / cfg.data.extract_dir / cfg.data.db_subdir
     return base / db_id / f"{db_id}.sqlite"
 

@@ -1,10 +1,11 @@
-# Pipeline shortcuts. Override the experiment with: make cp1 EXP=configs/experiment/other.yaml
+# Shortcuts. The whole paper: make reproduce. One experiment end to end:
+#   make run EXP=configs/experiment/<name>.yaml
 # Extra config overrides:                      make infer ARGS="generation.batch_size=2"
-EXP  ?= configs/experiment/cp1_pilot.yaml
+EXP  ?= configs/experiment/cp2_e1_qwen2.5-coder-0.5b.yaml
 PY   ?= python
 ARGS ?=
 
-.PHONY: env test data infer eval analyze verify cp1 cp2-smoke cp2 cp2-status bundle
+.PHONY: env test data infer eval analyze verify run smoke cp2-status reproduce figures
 
 env:      ## create the conda environment
 	conda env create -f environment.yml
@@ -27,16 +28,18 @@ analyze:  ## metrics, figures, SUMMARY.md
 verify:   ## independent re-check of headline numbers
 	$(PY) scripts/verify_results.py --config $(EXP) $(ARGS)
 
-cp1: test data infer eval analyze verify  ## full checkpoint-1 pipeline
+run: data infer eval analyze verify  ## one experiment (EXP) end to end
 
-cp2-smoke: ## every CP2 stage on 0.5B with ~50 questions (minutes on a GPU)
+smoke:     ## quick GPU check: every Dr.Spider and Advising stage on 0.5B, a few questions
 	$(PY) scripts/run_cp2.py --plan configs/cp2_plan_smoke.yaml $(ARGS)
+	$(PY) scripts/run_cp2.py --plan configs/cp3_plan_smoke.yaml $(ARGS)
 
-cp2:       ## full Checkpoint 2 plan (configs/cp2_plan.yaml), resumable
-	$(PY) scripts/run_cp2.py $(ARGS)
-
-cp2-status: ## progress table for the CP2 plan
+cp2-status: ## progress table for the Dr.Spider plan
 	$(PY) scripts/run_cp2.py --status $(ARGS)
 
-bundle:    ## zip the code for Colab (colab/nl2sql_confidence_code.zip)
-	$(PY) colab/make_bundle.py
+reproduce: ## the whole paper, one command (GPU >= 40 GB; make reproduce GPU=24 otherwise)
+	bash scripts/reproduce.sh --gpu $(or $(GPU),40)
+
+figures:   ## paper figures from results/
+	$(PY) scripts/make_figures.py --results results --data data/processed --out results/final/figures
+

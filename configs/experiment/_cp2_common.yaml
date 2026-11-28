@@ -28,8 +28,13 @@ augment:                      # E5 + E6: out-of-fold scores, grouped by database
 analysis:
   labels: [exec_ok, ts_ok]    # each label gets its own analysis_<label>/ folder
   primary_confidence: p_gm
-  confidence_metrics: [p_gm, p_min, seq_logprob, neg_entropy, p_gm_platt, probe_lr, probe_mlp]
-  calibrated_metrics: [p_gm, p_gm_platt, probe_lr, probe_mlp]   # probabilities in [0, 1]
+  confidence_metrics: [p_gm, p_min, seq_logprob, neg_entropy, p_gm_platt, seq_platt, seq_len_lr,
+                       probe_lr, probe_mlp, probe_lr_xfer, p_gm_platt_xfer, seq_len_lr_xfer]
+  calibrated_metrics: [p_gm, p_gm_platt, seq_platt, seq_len_lr, probe_lr, probe_mlp,
+                       probe_lr_xfer, p_gm_platt_xfer, seq_len_lr_xfer]   # probabilities in [0, 1]
+  per_set_ci_metrics: [p_gm, seq_logprob, seq_len_lr, probe_lr]   # CP3: CIs per set
+  length_match_tol: 2         # CP3: |Δ output tokens| for the length-matched flip test
+  risk_targets: [0.1, 0.2, 0.3]   # CP3: selective-prediction targets (plus half of base risk)
   cluster_key: spider_qid     # bootstrap resamples clean questions, not pairs
   ece_bins: 10
   bootstrap_resamples: 1000

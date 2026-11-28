@@ -1,0 +1,13 @@
+# CP3 pilot gate, few-shot fallback: 7B, 40 queries, 3 held-out demo queries in the prompt.
+defaults:
+  - base
+  - data/advising
+  - prompt/zero_shot_fence_advising
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp3_advising_common
+  - model/gpu/qwen2.5-coder-7b
+
+run_name: cp3_pilot3shot_adv_qwen2.5-coder-7b_v2
+data: {max_groups: 40, n_shot: 3}
+features: {enabled: false}

@@ -1,0 +1,11 @@
+# CP3 run order (scripts/run_cp2.py --plan configs/cp3_plan.yaml): Advising, 6 models + E3.
+e1_runs:
+  - configs/experiment/cp3_adv_qwen2.5-coder-0.5b.yaml
+  - configs/experiment/cp3_adv_qwen2.5-coder-1.5b.yaml
+  - configs/experiment/cp3_adv_qwen2.5-coder-3b.yaml
+  - configs/experiment/cp3_adv_qwen2.5-coder-7b.yaml
+  - configs/experiment/cp3_adv_deepseek-coder-6.7b.yaml
+  - configs/experiment/cp3_adv_qwen2.5-coder-14b.yaml
+e3_run: configs/experiment/cp3_e3_adv_qwen2.5-coder-7b.yaml
+e3_after: configs/experiment/cp3_adv_qwen2.5-coder-7b.yaml
+summary_dir: cp3_summary

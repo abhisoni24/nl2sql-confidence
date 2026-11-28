@@ -2,12 +2,16 @@
 
 Protocol (same for both):
   * GroupKFold over ``db_id`` (5 folds): a database is never in train and test.
+    (CP3 text2sql-data runs: ``augment.group_key: group``, folds by gold query.)
   * Fit only on **clean** questions of the training databases (label: exec_ok).
+    (CP3 text2sql-data runs: ``augment.train_on: all``.)
   * Score clean *and* perturbed questions of the held-out databases.
   So every score is out-of-fold, and perturbed questions are a genuine shift.
 
 Scores written to results/<run>/scores_augment.jsonl (merged by analyze.py):
   p_gm_platt  E6: Platt scaling of logit(p_gm)              (2 parameters)
+  seq_platt   CP3: Platt scaling of seq_logprob (rescaled full-sequence probability)
+  seq_len_lr  CP3: logistic regression on (seq_logprob, log(1 + n_tokens))
   probe_lr    E5: L2 logistic regression on hidden states   (linear probe)
   probe_mlp   E5: one-hidden-layer MLP on hidden states     (the NN component)
 
@@ -126,11 +130,23 @@ def main() -> None:
     clean_uids = {p["clean_uid"] for p in pairs}
     uids = [r["uid"] for r in rows]
     y = np.array([int(r[a.label]) for r in rows])
-    groups = np.array([r["db_id"] for r in rows])
+    group_key = a.get("group_key", "db_id")
+    if group_key == "db_id":
+        groups = np.array([r["db_id"] for r in rows])
+    else:   # e.g. "group" = gold-query id for text2sql-data (single database)
+        ex = {e["uid"]: e for e in read_jsonl(processed_dir(cfg) / "examples.jsonl")}
+        groups = np.array([str(ex[u][group_key]) for u in uids])
     is_clean = np.array([u in clean_uids for u in uids])
+    train_mask = is_clean if a.get("train_on", "clean") == "clean" else np.ones(len(uids), bool)
     p_gm = np.array([r["p_gm"] for r in rows], dtype=float)
     logit = np.log(np.clip(p_gm, 1e-6, 1 - 1e-6) / (1 - np.clip(p_gm, 1e-6, 1 - 1e-6)))
     logit = np.nan_to_num(logit, nan=0.0)   # empty SQL -> neutral
+    # CP3 output-probability baselines: the whole-query log-probability rescaled by Platt
+    # (Ramachandran & Sarawagi, arXiv:2411.16742 rescale full-sequence probabilities), and
+    # a length-aware variant that also sees the number of SQL tokens.
+    seq = np.nan_to_num(np.array([r["seq_logprob"] for r in rows], dtype=float), nan=-50.0)
+    ntok = np.array([r.get("n_tokens") or 0 for r in rows], dtype=float)
+    seq_len_X = np.stack([seq, np.log1p(ntok)], 1)
 
     feats = load_features(out / "features") if (out / "features").exists() else {}
     have_feats = bool(feats) and all(u in feats for u in uids)
@@ -145,15 +161,18 @@ def main() -> None:
         log.info("Probe features: layer fraction %.2f, position %s, dim %d",
                  fracs[layer], a.probe.feature_position, X_main.shape[1])
 
-    scores = {k: np.full(len(rows), np.nan) for k in ("p_gm_platt", "probe_lr", "probe_mlp")}
+    scores = {k: np.full(len(rows), np.nan)
+              for k in ("p_gm_platt", "seq_platt", "seq_len_lr", "probe_lr", "probe_mlp")}
     ablation_scores = {}
     folds = GroupKFold(n_splits=a.n_folds).split(np.zeros(len(rows)), y, groups)
     for k, (tr, te) in enumerate(folds):
-        tr = tr[is_clean[tr]]                                   # train on clean only
+        tr = tr[train_mask[tr]]                                 # clean only (Dr.Spider)
         if len(set(y[tr])) < 2:
             log.warning("Fold %d has one class in training; skipped", k)
             continue
         scores["p_gm_platt"][te] = fit_platt(logit[tr], y[tr], logit[te])
+        scores["seq_platt"][te] = fit_platt(seq[tr], y[tr], seq[te])
+        scores["seq_len_lr"][te] = fit_lr_probe(seq_len_X[tr], y[tr], seq_len_X[te], 1e4)
         if have_feats:
             scores["probe_lr"][te] = fit_lr_probe(X_main[tr], y[tr], X_main[te], a.probe.lr_C)
             scores["probe_mlp"][te] = fit_mlp_probe(X_main[tr], y[tr], groups[tr], X_main[te],

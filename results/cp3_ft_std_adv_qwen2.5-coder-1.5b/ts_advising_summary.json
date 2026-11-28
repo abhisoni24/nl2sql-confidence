@@ -1,0 +1,11 @@
+{
+ "run": "cp3_ft_std_adv_qwen2.5-coder-1.5b",
+ "n": 2823,
+ "exec_ok": 0.04569606801275239,
+ "ts_union": 0.04534183492738222,
+ "pq_examples": 351,
+ "pq_queries": 22,
+ "pq_exec_ok": 0.011396011396011397,
+ "pq_ts": 0.011396011396011397,
+ "minutes": 1.0
+}

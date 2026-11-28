@@ -24,5 +24,5 @@ consistency:
 features: {enabled: false}    # E3 does not need hidden states
 
 analysis:
-  confidence_metrics: [p_gm, p_min, seq_logprob, neg_entropy, sc_agree, sc_majority, sc_neg_entropy]
+  confidence_metrics: [p_gm, p_min, seq_logprob, neg_entropy, sc_agree, sc_agree_tb, sc_majority, sc_neg_entropy]
   calibrated_metrics: [p_gm, sc_agree, sc_majority]

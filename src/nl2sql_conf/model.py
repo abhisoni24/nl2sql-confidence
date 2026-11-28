@@ -136,10 +136,21 @@ class SQLGenerator:
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
-        self.model = AutoModelForCausalLM.from_pretrained(
+        # On CUDA, load weights straight to the GPU: a 14B model in bf16 (~30 GB) would
+        # not fit in host RAM first on a 32 GB machine.
+        on_cuda = self.device.type == "cuda"
+        model = AutoModelForCausalLM.from_pretrained(
             model_cfg.hf_id, revision=model_cfg.revision,
-            dtype=_DTYPES[model_cfg.dtype],
-        ).to(self.device).eval()
+            dtype=_DTYPES[model_cfg.dtype], low_cpu_mem_usage=True,
+            device_map=str(self.device) if on_cuda else None,
+        )
+        if model_cfg.get("adapter_path"):          # CP3 LoRA arm: merge adapter weights
+            from peft import PeftModel
+            from .utils import repo_path
+            model = PeftModel.from_pretrained(model, str(repo_path(model_cfg.adapter_path)))
+            model = model.merge_and_unload()
+            log.info("Merged LoRA adapter %s", model_cfg.adapter_path)
+        self.model = (model if on_cuda else model.to(self.device)).eval()
         self.eos_ids = self.model.generation_config.eos_token_id
         self.special_ids = set(self.tokenizer.all_special_ids)
 
@@ -197,19 +208,31 @@ class SQLGenerator:
 
     @torch.inference_mode()
     def sample(self, prompts: list[str], k: int, temperature: float, top_p: float,
-               seed: int) -> list[list[Generation]]:
-        """k sampled SQL strings per prompt (no confidence statistics)."""
-        torch.manual_seed(seed)
+               seed: int, k_chunk: int | None = None) -> list[list[Generation]]:
+        """k sampled SQL strings per prompt (no confidence statistics).
+
+        k_chunk < k draws the k samples in several smaller generate() calls, which bounds
+        KV-cache memory for long prompts (chunk j is seeded with seed + j; k_chunk = k
+        reproduces the single-call behaviour).
+        """
+        k_chunk = min(k, k_chunk or k)
+        res: list[list[Generation]] = [[] for _ in prompts]
         enc = self.tokenizer(prompts, return_tensors="pt", padding=True).to(self.device)
         L = enc.input_ids.shape[1]
-        out = self.model.generate(
-            **enc, generation_config=self._base_config(
-                do_sample=True, temperature=temperature, top_p=top_p, top_k=0,
-                num_return_sequences=k),
-            stopping_criteria=self._stopping(L), tokenizer=self.tokenizer)
-        new_tokens = out.sequences[:, L:]                           # (B*k, T)
-        flat = [self._finalize(new_tokens[i].tolist(), [], []) for i in range(len(new_tokens))]
-        return [flat[i * k:(i + 1) * k] for i in range(len(prompts))]
+        for j, start in enumerate(range(0, k, k_chunk)):
+            kk = min(k_chunk, k - start)
+            torch.manual_seed(seed + j)
+            out = self.model.generate(
+                **enc, generation_config=self._base_config(
+                    do_sample=True, temperature=temperature, top_p=top_p, top_k=0,
+                    num_return_sequences=kk),
+                stopping_criteria=self._stopping(L), tokenizer=self.tokenizer)
+            new_tokens = out.sequences[:, L:]                       # (B*kk, T)
+            flat = [self._finalize(new_tokens[i].tolist(), [], []) for i in range(len(new_tokens))]
+            for b in range(len(prompts)):
+                res[b].extend(flat[b * kk:(b + 1) * kk])
+            del out, new_tokens
+        return res
 
     # ------------------------------------------------------------------ #
     @torch.inference_mode()

@@ -1,0 +1,14 @@
+# Smoke test of the CP3 Advising pipeline: 0.5B, 12 queries, 3 rewrites each.
+defaults:
+  - base
+  - data/advising
+  - prompt/zero_shot_fence_advising
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp3_advising_common
+  - model/gpu/qwen2.5-coder-0.5b
+
+run_name: smoke_cp3_adv_qwen2.5-coder-0.5b
+data: {max_groups: 12, max_rewrites_per_query: 3}
+augment: {n_folds: 3}
+analysis: {bootstrap_resamples: 200}

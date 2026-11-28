@@ -1,0 +1,47 @@
+{
+  "0": {
+    "n_pairs": 2647,
+    "ex_anchor": 0.0,
+    "ex_rewrite": 0.0,
+    "n_flips": 0,
+    "flip_auroc_p_gm": NaN,
+    "flip_auroc_seq_logprob": NaN,
+    "flip_auroc_probe_lr_xfer": NaN
+  },
+  "1": {
+    "n_pairs": 2647,
+    "ex_anchor": 0.0,
+    "ex_rewrite": 0.0,
+    "n_flips": 0,
+    "flip_auroc_p_gm": NaN,
+    "flip_auroc_seq_logprob": NaN,
+    "flip_auroc_probe_lr_xfer": NaN
+  },
+  "2": {
+    "n_pairs": 2647,
+    "ex_anchor": 0.0,
+    "ex_rewrite": 0.0,
+    "n_flips": 0,
+    "flip_auroc_p_gm": NaN,
+    "flip_auroc_seq_logprob": NaN,
+    "flip_auroc_probe_lr_xfer": NaN
+  },
+  "3": {
+    "n_pairs": 2647,
+    "ex_anchor": 0.0,
+    "ex_rewrite": 0.0,
+    "n_flips": 0,
+    "flip_auroc_p_gm": NaN,
+    "flip_auroc_seq_logprob": NaN,
+    "flip_auroc_probe_lr_xfer": NaN
+  },
+  "4": {
+    "n_pairs": 2647,
+    "ex_anchor": 0.0,
+    "ex_rewrite": 0.0,
+    "n_flips": 0,
+    "flip_auroc_p_gm": NaN,
+    "flip_auroc_seq_logprob": NaN,
+    "flip_auroc_probe_lr_xfer": NaN
+  }
+}

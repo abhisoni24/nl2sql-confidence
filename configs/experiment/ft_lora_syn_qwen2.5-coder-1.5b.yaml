@@ -1,0 +1,9 @@
+# CP3 fine-tuning arm "syn": LoRA on Spider train, Qwen2.5-Coder-1.5B-Instruct.
+defaults:
+  - base
+  - prompt/zero_shot_fence
+  - model/gpu/qwen2.5-coder-1.5b
+  - lora/qwen1.5b_spider
+
+run_name: ft_lora_syn_qwen2.5-coder-1.5b
+lora_train: {mix: syn}

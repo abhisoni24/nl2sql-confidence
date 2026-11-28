@@ -1,0 +1,10 @@
+# CP3 fine-tuning evaluation (run with --skip-e3). Base model rows come from
+# cp2_e1_qwen2.5-coder-1.5b (Dr.Spider) and cp3_adv_qwen2.5-coder-1.5b (Advising).
+e1_runs:
+  - configs/experiment/cp3_ft_std_drs_qwen2.5-coder-1.5b.yaml
+  - configs/experiment/cp3_ft_syn_drs_qwen2.5-coder-1.5b.yaml
+  - configs/experiment/cp3_ft_std_adv_qwen2.5-coder-1.5b.yaml
+  - configs/experiment/cp3_ft_syn_adv_qwen2.5-coder-1.5b.yaml
+e3_run: configs/experiment/cp3_ft_std_drs_qwen2.5-coder-1.5b.yaml
+e3_after: configs/experiment/cp3_ft_std_drs_qwen2.5-coder-1.5b.yaml
+summary_dir: cp3_ft_summary

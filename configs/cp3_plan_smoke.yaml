@@ -1,0 +1,5 @@
+e1_runs:
+  - configs/experiment/smoke_cp3_adv_qwen2.5-coder-0.5b.yaml
+e3_run: configs/experiment/smoke_cp3_e3_adv_qwen2.5-coder-0.5b.yaml
+e3_after: configs/experiment/smoke_cp3_adv_qwen2.5-coder-0.5b.yaml
+summary_dir: smoke_cp3_summary

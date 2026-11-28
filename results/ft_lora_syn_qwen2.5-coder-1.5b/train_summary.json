@@ -1,0 +1,9 @@
+{
+  "arm": "syn",
+  "examples_kept": 7000,
+  "epochs": 2,
+  "steps": 876,
+  "syn_wordings_used": 4792,
+  "trainable_params": 18464768,
+  "minutes": 65.9
+}

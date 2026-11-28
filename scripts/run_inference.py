@@ -19,7 +19,9 @@ retried.
 
 from __future__ import annotations
 
+import gc
 import hashlib
+import json
 import time
 
 import numpy as np
@@ -46,17 +48,21 @@ def extra(parser) -> None:
 
 
 def run_with_backoff(fn, batch: list, min_size: int = 1) -> list:
-    """Call fn(batch); on CUDA OOM split the batch in half and recurse."""
+    """Call fn(batch); on CUDA OOM split the batch in half and recurse.
+
+    The retry happens outside the except block: while the exception (and its traceback,
+    which references the failed call's activations) is alive, that memory cannot be freed.
+    """
     try:
         return fn(batch)
     except torch.cuda.OutOfMemoryError:
-        torch.cuda.empty_cache()
         if len(batch) <= min_size:
             raise
-        half = len(batch) // 2
-        log.warning("OOM at batch size %d; retrying as %d + %d", len(batch), half,
-                    len(batch) - half)
-        return run_with_backoff(fn, batch[:half]) + run_with_backoff(fn, batch[half:])
+    gc.collect()
+    torch.cuda.empty_cache()
+    half = len(batch) // 2
+    log.warning("OOM at batch size %d; retrying as %d + %d", len(batch), half, len(batch) - half)
+    return run_with_backoff(fn, batch[:half]) + run_with_backoff(fn, batch[half:])
 
 
 def batch_seed(base: int, uids: list[str]) -> int:
@@ -90,10 +96,16 @@ def main() -> None:
     if gen.feature_cfg:
         feat_dir.mkdir(exist_ok=True)
 
+    # Few-shot demos exist only for text2sql-data runs with data.n_shot > 0.
+    demo_file = processed_dir(cfg) / "demos.json"
+    demos = json.loads(demo_file.read_text()) if demo_file.exists() else []
+    if demos:
+        log.info("Using %d few-shot demonstrations", len(demos))
+
     # Build prompts, then sort longest-first (OOM surfaces early; padding stays small).
     for e in todo:
         schema = schema_ddl(str(db_path(cfg, e["db_id"])))
-        e["prompt"] = build_prompt(cfg.prompt, gen.tokenizer, schema, e["question"])
+        e["prompt"] = build_prompt(cfg.prompt, gen.tokenizer, schema, e["question"], demos)
         e["prompt_tokens"] = gen.prompt_length(e["prompt"])
     todo.sort(key=lambda e: -e["prompt_tokens"])
 
@@ -104,7 +116,8 @@ def main() -> None:
         s = cfg.sampling
         bs = s.prompts_per_batch
         step = lambda b: gen.sample([e["prompt"] for e in b], s.k, s.temperature, s.top_p,
-                                    batch_seed(cfg.seed, [e["uid"] for e in b]))
+                                    batch_seed(cfg.seed, [e["uid"] for e in b]),
+                                    k_chunk=s.get("k_chunk", None))
 
     n_written = 0
     for i in range(0, len(todo), bs):

@@ -1,0 +1,19 @@
+# pip alternative to environment.yml (Python 3.11 to 3.13).
+# Install a CUDA build of PyTorch for your GPU first (https://pytorch.org), then:
+#   pip install -r requirements.txt && pip install -e .
+# Pinned where the paper's runs recorded a version (see REPRODUCE.md, section 5).
+torch>=2.3            # the paper's GPU runs used 2.14.1+cu130
+transformers==5.22.1
+peft==0.21.2
+accelerate
+tokenizers
+safetensors
+huggingface_hub
+omegaconf==2.4.0
+numpy
+pandas
+scipy
+scikit-learn>=1.5
+matplotlib
+tqdm
+pytest

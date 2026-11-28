@@ -1,0 +1,24 @@
+# CP3 LoRA fine-tuning on Spider train (scripts/train_lora.py). Shared by both arms.
+lora_train:
+  syn_url: https://raw.githubusercontent.com/ygan/Spider-Syn/0b996a57b7e329c14c300a8fb13661da128a9ddc/Spider-Syn/train_spider.json
+  syn_sha256: f045467b2ec33df51362dddfcb9a9424470e3c0c5bacc2e2469805627300964a
+  tables_url: https://raw.githubusercontent.com/ygan/Spider-Syn/0b996a57b7e329c14c300a8fb13661da128a9ddc/preprocessed_dataset/tables.json
+  tables_sha256: 50d118798901e5961f5f32a08bb2032224cec837a2c6da711d129a4a77ef56ff
+  # Official Spider release (yale-lily.github.io/spider), Google Drive; train DBs only.
+  spider_url: https://drive.usercontent.google.com/download?id=1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J&export=download&confirm=t
+  spider_archive: spider_data.zip
+  mix: std                    # std | syn (set per arm)
+  syn_prob: 0.5
+  epochs: 2
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  batch_size: 2               # L4 24 GB: the 152k-vocab logits of 8 x 2048 tokens OOM
+  grad_accum: 8               # effective batch 16
+  max_len: 2048
+  log_every: 20
+  seed: 42

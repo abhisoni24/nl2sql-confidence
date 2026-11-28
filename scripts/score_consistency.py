@@ -6,6 +6,7 @@ result (same rows, ignoring row order and column order). From the groups:
   sc_agree        share of samples whose result equals the greedy prediction's result
                   (0 if the greedy prediction fails to execute)
   sc_majority     share of samples in the largest result group
+  sc_agree_tb     sc_agree with ties broken by the greedy p_gm (CP3)
   sc_neg_entropy  minus the entropy of the group distribution (failed samples form one
                   "error" group), a result-level analogue of semantic entropy
                   (Kuhn et al., ICLR 2023)
@@ -85,7 +86,12 @@ def main() -> None:
     rows = []
     with Pool(workers) as pool:
         for n, (uid, keys) in enumerate(pool.imap_unordered(_keys_for, tasks, chunksize=8), 1):
-            rows.append({"uid": uid, **consistency_scores(keys[0], keys[1:])})
+            sc = consistency_scores(keys[0], keys[1:])
+            # CP3 tie-aware variant: with k samples sc_agree moves in 1/k steps and ties
+            # a lot; break ties by the greedy p_gm (a 1e-3 nudge never reorders steps).
+            p_gm = greedy[uid].get("p_gm")
+            sc["sc_agree_tb"] = sc["sc_agree"] + 1e-3 * (p_gm if p_gm == p_gm and p_gm is not None else 0.0)
+            rows.append({"uid": uid, **sc})
             if n % 500 == 0:
                 log.info("%d/%d questions scored", n, len(tasks))
 

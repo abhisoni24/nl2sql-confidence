@@ -1,0 +1,12 @@
+# CP3 settings for text2sql-data runs (Advising; ATIS backup). Layered after _cp2_common.
+evaluation:
+  test_suite: {enabled: false}   # no test-suite variants exist for these DBs
+
+augment:
+  group_key: group              # folds by gold SQL query (one DB, so not by db_id)
+  train_on: all                 # all paraphrases are human rewrites; no clean/perturbed shift
+                                # (training on anchors only would leave ~160 examples)
+
+analysis:
+  labels: [exec_ok]
+  cluster_key: spider_qid       # = query id for text2sql-data pairs

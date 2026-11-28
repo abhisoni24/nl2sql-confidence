@@ -1,0 +1,28 @@
+# Same zero-shot prompt as CP2 plus one fixed line of domain context. The Advising gold
+# SQL encodes conventions a model cannot guess: "now" / "this semester" = Winter (WN)
+# 2016, "next semester" = Fall (FA) 2016, "I" / "me" = the student with STUDENT_ID 1
+# (checked against the gold queries and the SEMESTER / STUDENT / PROGRAM tables, 2026-11-26).
+# v2 (after the first pilot): the v1 line said "SEMESTER = 'WN' of YEAR 2016" without the
+# join, and 7B wrote COURSE_OFFERING.YEAR (no such column) in 235 of 636 answers.
+prompt:
+  system: >-
+    You are an expert in SQLite. Given a database schema and a question,
+    write one SQLite query that answers the question.
+  user_template: |-
+    Database schema:
+    {schema}
+
+    Context: this is a university course-advising database. COURSE_OFFERING.SEMESTER and
+    STUDENT_RECORD.SEMESTER hold a SEMESTER_ID (join SEMESTER on SEMESTER.SEMESTER_ID).
+    The current semester is the SEMESTER row with SEMESTER = 'WN' AND YEAR = 2016; next
+    semester is the row with SEMESTER = 'FA' AND YEAR = 2016. "I" and "me" refer to the
+    student with STUDENT_ID = 1, an EECS student in the CS-LSA program.
+    {demos}Question: {question}
+
+    Return only the SQL query.
+  demo_template: |-
+    Example question: {question}
+    Example SQL: {sql}
+
+  assistant_prefix: "```sql\n"
+  stop_string: "```"

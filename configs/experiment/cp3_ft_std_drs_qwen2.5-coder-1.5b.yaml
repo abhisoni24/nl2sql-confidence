@@ -1,0 +1,11 @@
+# CP3: LoRA "std" model evaluated on Dr.Spider NLQ (same protocol as CP2 E1).
+defaults:
+  - base
+  - data/drspider_nlq_all
+  - prompt/zero_shot_fence
+  - generation/greedy
+  - experiment/_cp2_common
+  - model/gpu/qwen2.5-coder-1.5b
+
+run_name: cp3_ft_std_drs_qwen2.5-coder-1.5b
+model: {adapter_path: results/ft_lora_std_qwen2.5-coder-1.5b/adapter}

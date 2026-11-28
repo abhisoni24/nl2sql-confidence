@@ -1,0 +1,142 @@
+seed: 42
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_root: results
+run_name: cp3_adv_qwen2.5-coder-7b
+data:
+  source: text2sql_data
+  name: advising
+  t2s_name: advising
+  base_url: https://raw.githubusercontent.com/jkkummerfeld/text2sql-data/5050bad2309a93636ea4788d3660c9202bf11e0e
+  sha256_json: ec8d6a2d570b1768b25ef51d2445bb599b537d9b3d802bf498513a70337599bd
+  sha256_db: 570411da7375de9ae67502226c11f90b4414d6c937f8e363ab1842e2f7330e1f
+  gold_timeout_s: 10
+  max_rewrites_per_query: 20
+  anchor_seed: 0
+  max_groups: null
+  n_shot: 0
+  perturbation_sets:
+  - advising_rows
+  - advising_count
+  - advising_boolean
+prompt:
+  system: You are an expert in SQLite. Given a database schema and a question, write
+    one SQLite query that answers the question.
+  user_template: 'Database schema:
+
+    {schema}
+
+
+    Context: this is a university course-advising database. COURSE_OFFERING.SEMESTER
+    and
+
+    STUDENT_RECORD.SEMESTER hold a SEMESTER_ID (join SEMESTER on SEMESTER.SEMESTER_ID).
+
+    The current semester is the SEMESTER row with SEMESTER = ''WN'' AND YEAR = 2016;
+    next
+
+    semester is the row with SEMESTER = ''FA'' AND YEAR = 2016. "I" and "me" refer
+    to the
+
+    student with STUDENT_ID = 1, an EECS student in the CS-LSA program.
+
+    {demos}Question: {question}
+
+
+    Return only the SQL query.'
+  demo_template: 'Example question: {question}
+
+    Example SQL: {sql}'
+  assistant_prefix: '```sql
+
+    '
+  stop_string: '```'
+generation:
+  max_new_tokens: 192
+  batch_size: 8
+  loop_guard:
+    enabled: true
+    ngram: 10
+    repeats: 3
+features:
+  enabled: true
+  layer_fractions:
+  - 0.5
+  - 0.75
+  - 1.0
+evaluation:
+  timeout_s: 10
+  float_decimals: 4
+  test_suite:
+    enabled: false
+    timeout_s: 5
+    workers: auto
+augment:
+  n_folds: 5
+  train_on: all
+  label: exec_ok
+  calibration:
+    source: p_gm
+  probe:
+    feature_layer: 0.75
+    feature_position: sql_mean
+    mlp:
+      hidden: 256
+      dropout: 0.2
+      weight_decay: 0.01
+      lr: 0.001
+      max_epochs: 200
+      patience: 20
+      val_fraction: 0.15
+    lr_C: 0.05
+  group_key: group
+analysis:
+  labels:
+  - exec_ok
+  primary_confidence: p_gm
+  confidence_metrics:
+  - p_gm
+  - p_min
+  - seq_logprob
+  - neg_entropy
+  - p_gm_platt
+  - seq_platt
+  - seq_len_lr
+  - probe_lr
+  - probe_mlp
+  - probe_lr_xfer
+  - p_gm_platt_xfer
+  - seq_len_lr_xfer
+  calibrated_metrics:
+  - p_gm
+  - p_gm_platt
+  - seq_platt
+  - seq_len_lr
+  - probe_lr
+  - probe_mlp
+  - probe_lr_xfer
+  - p_gm_platt_xfer
+  - seq_len_lr_xfer
+  per_set_ci_metrics:
+  - p_gm
+  - seq_logprob
+  - seq_len_lr
+  - probe_lr
+  length_match_tol: 2
+  risk_targets:
+  - 0.1
+  - 0.2
+  - 0.3
+  cluster_key: spider_qid
+  ece_bins: 10
+  bootstrap_resamples: 1000
+model:
+  hf_id: Qwen/Qwen2.5-Coder-7B-Instruct
+  family: qwen2.5-coder
+  params_b: 7.62
+  revision: c03e6d358207e414f1eca0bb1891e29f1db0e242
+  dtype: bfloat16
+  device: auto
+sampling:
+  prompts_per_batch: 2

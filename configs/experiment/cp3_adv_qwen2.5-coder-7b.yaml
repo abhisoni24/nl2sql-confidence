@@ -1,0 +1,11 @@
+# CP3 / second dataset: qwen2.5-coder-7b on Advising (all usable queries), greedy + features.
+defaults:
+  - base
+  - data/advising
+  - prompt/zero_shot_fence_advising
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp3_advising_common
+  - model/gpu/qwen2.5-coder-7b
+
+run_name: cp3_adv_qwen2.5-coder-7b

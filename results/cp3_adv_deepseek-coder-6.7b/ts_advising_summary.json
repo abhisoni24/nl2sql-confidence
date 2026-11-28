@@ -1,0 +1,11 @@
+{
+ "run": "cp3_adv_deepseek-coder-6.7b",
+ "n": 2823,
+ "exec_ok": 0.09103790294013461,
+ "ts_union": 0.08076514346439957,
+ "pq_examples": 351,
+ "pq_queries": 22,
+ "pq_exec_ok": 0.008547008547008548,
+ "pq_ts": 0.008547008547008548,
+ "minutes": 1.7
+}

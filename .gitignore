@@ -3,12 +3,18 @@ data/raw/
 data/processed/
 # Large or regenerable run outputs (kept on disk, not in git)
 results/**/features/
-results/cp2_*/predictions.jsonl
-results/cp2_*/samples.jsonl
-results/cp2_*/labeled.jsonl
-results/cp2_*/scores_*.jsonl
-results/cp2_*/analysis_*/pairs_scored.csv
-results/cp2_*/logs/
+results/cp*_*/predictions.jsonl
+results/cp*_*/samples.jsonl
+results/cp*_*/labeled.jsonl
+results/cp*_*/scores_*.jsonl
+results/cp*_*/ts_advising.jsonl
+results/cp*_*/analysis_*/pairs_scored.csv
+results/cp*_*/logs/
+results/**/adapter/
+results/ft_*/train_log.jsonl
+results/.cp3/
+results/smoke*/
+.venv/
 results/**/.done_*
 # Build artifacts
 colab/nl2sql_confidence_code.zip
@@ -20,3 +26,8 @@ __pycache__/
 .secrets/
 .DS_Store
 _transfer/
+# LaTeX build files
+# paper sources and planning notes are kept outside the repo
+paper/
+CP3_PLAN.md
+_archive/

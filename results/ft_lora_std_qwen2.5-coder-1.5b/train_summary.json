@@ -1,0 +1,9 @@
+{
+  "arm": "std",
+  "examples_kept": 7000,
+  "epochs": 2,
+  "steps": 876,
+  "syn_wordings_used": 0,
+  "trainable_params": 18464768,
+  "minutes": 65.5
+}

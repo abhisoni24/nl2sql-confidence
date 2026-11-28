@@ -12,6 +12,8 @@ dependencies:
   - tokenizers
   - safetensors
   - huggingface_hub
+  - accelerate            # device_map loading straight to GPU (CP3)
+  - peft                  # LoRA fine-tuning arm (CP3)
   - omegaconf>=2.3        # layered YAML configs with CLI overrides
   - numpy
   - pandas

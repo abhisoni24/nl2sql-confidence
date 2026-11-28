@@ -1,0 +1,1 @@
+E3 on Advising is restricted to clean-correct pairs of the greedy 7B run: 206 pairs, 220 examples (full set: 2647 pairs). Reason: k=10 sampling on the L4 ran at ~30 s/example, so the full 2823 examples (~23 h) did not fit the Colab session. Flip AUROC is defined on clean-correct pairs, so it is unaffected; pooled accuracy/ECE in this run describe the subset only.

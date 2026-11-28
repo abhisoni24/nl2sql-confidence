@@ -1,0 +1,16 @@
+model,set,pairs,drop_pts,n_flips,flip_auroc
+Qwen2.5-Coder-0.5B-Instruct,advising_rows,1957,0.0,0,
+Qwen2.5-Coder-0.5B-Instruct,advising_boolean,375,0.0,0,
+Qwen2.5-Coder-0.5B-Instruct,advising_count,315,0.0,0,
+Qwen2.5-Coder-1.5B-Instruct,advising_rows,1957,-0.35769034236075625,0,
+Qwen2.5-Coder-1.5B-Instruct,advising_boolean,375,2.9333333333333322,50,0.56
+Qwen2.5-Coder-1.5B-Instruct,advising_count,315,-6.666666666666667,17,0.20168067226890757
+Qwen2.5-Coder-3B-Instruct,advising_rows,1957,-0.35769034236075614,0,
+Qwen2.5-Coder-3B-Instruct,advising_boolean,375,-5.066666666666669,21,0.496031746031746
+Qwen2.5-Coder-3B-Instruct,advising_count,315,-3.4920634920634934,18,0.6575963718820861
+Qwen2.5-Coder-7B-Instruct,advising_rows,1957,-1.3796627491057742,11,0.11188811188811189
+Qwen2.5-Coder-7B-Instruct,advising_boolean,375,-8.799999999999999,29,0.7187288708586883
+Qwen2.5-Coder-7B-Instruct,advising_count,315,8.253968253968255,37,0.4249480249480249
+deepseek-coder-6.7b-instruct,advising_rows,1957,0.7153806847215126,30,0.4483870967741936
+deepseek-coder-6.7b-instruct,advising_boolean,375,-2.133333333333334,39,0.7399267399267399
+deepseek-coder-6.7b-instruct,advising_count,315,6.9841269841269815,28,0.5517113095238095

@@ -2,7 +2,7 @@ seed: 42
 paths:
   raw_dir: data/raw
   processed_dir: data/processed
-  results_root: /home/claude/cp2_final/results
+  results_root: results
 run_name: cp2_e1_qwen2.5-coder-1.5b
 data:
   name: drspider_nlq_all
@@ -92,13 +92,33 @@ analysis:
   - seq_logprob
   - neg_entropy
   - p_gm_platt
+  - seq_platt
+  - seq_len_lr
   - probe_lr
   - probe_mlp
+  - probe_lr_xfer
+  - p_gm_platt_xfer
+  - seq_len_lr_xfer
   calibrated_metrics:
   - p_gm
   - p_gm_platt
+  - seq_platt
+  - seq_len_lr
   - probe_lr
   - probe_mlp
+  - probe_lr_xfer
+  - p_gm_platt_xfer
+  - seq_len_lr_xfer
+  per_set_ci_metrics:
+  - p_gm
+  - seq_logprob
+  - seq_len_lr
+  - probe_lr
+  length_match_tol: 2
+  risk_targets:
+  - 0.1
+  - 0.2
+  - 0.3
   cluster_key: spider_qid
   ece_bins: 10
   bootstrap_resamples: 1000

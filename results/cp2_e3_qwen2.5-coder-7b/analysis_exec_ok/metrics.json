@@ -46,6 +46,10 @@
           "clean": 0.8097454124648702,
           "perturbed": 0.7615040133588873
         },
+        "sc_agree_tb": {
+          "clean": 0.8399404860307489,
+          "perturbed": 0.7785109774379022
+        },
         "sc_majority": {
           "clean": 0.8054609577340607,
           "perturbed": 0.759660999259948
@@ -542,7 +546,9 @@
           "auroc_flip_from_delta": 0.6539859425687853,
           "auroc_flip_from_pert_conf": 0.6284392646882133,
           "mannwhitney_p": 1.6412825189728374e-07,
-          "blind_spot_rate": 0.23275862068965517
+          "blind_spot_rate": 0.23275862068965517,
+          "auroc_flip_len_resid": 0.6406343866394328,
+          "auroc_flip_len_matched": 0.6934468450422091
         },
         "p_min": {
           "mean_delta_RR": -0.026709864840262363,
@@ -552,7 +558,9 @@
           "auroc_flip_from_delta": 0.5726150426528895,
           "auroc_flip_from_pert_conf": 0.6253003724618527,
           "mannwhitney_p": 0.013549738962052695,
-          "blind_spot_rate": 0.35344827586206895
+          "blind_spot_rate": 0.35344827586206895,
+          "auroc_flip_len_resid": 0.5520395290159799,
+          "auroc_flip_len_matched": 0.5236800686793533
         },
         "seq_logprob": {
           "mean_delta_RR": -0.11225274178841624,
@@ -562,7 +570,9 @@
           "auroc_flip_from_delta": 0.6818605070287155,
           "auroc_flip_from_pert_conf": 0.6977802475069086,
           "mannwhitney_p": 6.256777647693494e-10,
-          "blind_spot_rate": 0.25862068965517243
+          "blind_spot_rate": 0.25862068965517243,
+          "auroc_flip_len_resid": 0.6791120990027635,
+          "auroc_flip_len_matched": 0.6885105165259694
         },
         "neg_entropy": {
           "mean_delta_RR": -0.009676701211012518,
@@ -572,7 +582,9 @@
           "auroc_flip_from_delta": 0.7051844286915776,
           "auroc_flip_from_pert_conf": 0.6501862309263488,
           "mannwhitney_p": 3.0167650712970568e-12,
-          "blind_spot_rate": 0.1810344827586207
+          "blind_spot_rate": 0.1810344827586207,
+          "auroc_flip_len_resid": 0.6872822299651568,
+          "auroc_flip_len_matched": 0.7033910430676777
         },
         "sc_agree": {
           "mean_delta_RR": -0.024216027874564457,
@@ -582,7 +594,21 @@
           "auroc_flip_from_delta": 0.6511624414273698,
           "auroc_flip_from_pert_conf": 0.7241078937882974,
           "mannwhitney_p": 5.0712635748342036e-11,
-          "blind_spot_rate": 0.5086206896551724
+          "blind_spot_rate": 0.5086206896551724,
+          "auroc_flip_len_resid": 0.6079388441667669,
+          "auroc_flip_len_matched": 0.6562455286879383
+        },
+        "sc_agree_tb": {
+          "mean_delta_RR": -0.024220656059403864,
+          "mean_delta_RW": -0.19398071767675823,
+          "median_delta_RR": -2.4054752483237962e-06,
+          "median_delta_RW": -7.447352800371565e-05,
+          "auroc_flip_from_delta": 0.690646401537907,
+          "auroc_flip_from_pert_conf": 0.7463504745884898,
+          "mannwhitney_p": 9.016581003055731e-11,
+          "blind_spot_rate": 0.23275862068965517,
+          "auroc_flip_len_resid": 0.6113330529857023,
+          "auroc_flip_len_matched": 0.7254972099012734
         },
         "sc_majority": {
           "mean_delta_RR": -0.024390243902439025,
@@ -592,7 +618,9 @@
           "auroc_flip_from_delta": 0.6481136609395651,
           "auroc_flip_from_pert_conf": 0.7215997837318274,
           "mannwhitney_p": 1.3223879376967268e-10,
-          "blind_spot_rate": 0.5086206896551724
+          "blind_spot_rate": 0.5086206896551724,
+          "auroc_flip_len_resid": 0.6173480115343025,
+          "auroc_flip_len_matched": 0.6520961510945773
         },
         "sc_neg_entropy": {
           "mean_delta_RR": -0.054017685596939646,
@@ -602,12 +630,455 @@
           "auroc_flip_from_delta": 0.6274855821218313,
           "auroc_flip_from_pert_conf": 0.7134221434578878,
           "mannwhitney_p": 4.06154732270475e-08,
-          "blind_spot_rate": 0.5258620689655172
+          "blind_spot_rate": 0.5258620689655172,
+          "auroc_flip_len_resid": 0.600872582001682,
+          "auroc_flip_len_matched": 0.6274145085133782
         },
         "length_control": {
           "mean_dlen_RR": 0.4930313588850174,
           "mean_dlen_RW": 3.9224137931034484,
-          "auroc_flip_from_length_increase": 0.6007299050823022
+          "auroc_flip_from_length_increase": 0.6007299050823022,
+          "match_tol_tokens": 2,
+          "n_matched": 511,
+          "n_flips_matched": 29
+        }
+      },
+      "selective": {
+        "n_clean": 413,
+        "n_perturbed": 953,
+        "base_risk_clean": 0.23486682808716708,
+        "base_risk_perturbed": 0.366211962224554,
+        "p_gm": {
+          "aurc_clean": 0.13504260676086005,
+          "aurc_perturbed": 0.27101444844724043,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.9671621875326324,
+              "clean": {
+                "coverage": 0.39709443099273606,
+                "risk": 0.0975609756097561
+              },
+              "perturbed": {
+                "coverage": 0.30640083945435465,
+                "risk": 0.22602739726027396
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.9342022615142358,
+              "clean": {
+                "coverage": 0.8523002421307506,
+                "risk": 0.19886363636363635
+              },
+              "perturbed": {
+                "coverage": 0.7859391395592865,
+                "risk": 0.3391188251001335
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.8514940970068622,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9968520461699895,
+                "risk": 0.3642105263157895
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": 0.9637771764408462,
+              "clean": {
+                "coverage": 0.4552058111380145,
+                "risk": 0.11702127659574468
+              },
+              "perturbed": {
+                "coverage": 0.37670514165792235,
+                "risk": 0.2618384401114206
+              }
+            }
+          }
+        },
+        "p_min": {
+          "aurc_clean": 0.13113049994043197,
+          "aurc_perturbed": 0.2575771656662127,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.65108278155004,
+              "clean": {
+                "coverage": 0.36561743341404357,
+                "risk": 0.09933774834437085
+              },
+              "perturbed": {
+                "coverage": 0.2707240293809024,
+                "risk": 0.18604651162790697
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.47057444489371864,
+              "clean": {
+                "coverage": 0.7263922518159807,
+                "risk": 0.2
+              },
+              "perturbed": {
+                "coverage": 0.6883525708289612,
+                "risk": 0.3277439024390244
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.24740322404678555,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9989506820566632,
+                "risk": 0.36554621848739494
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": 0.6096237715713198,
+              "clean": {
+                "coverage": 0.4261501210653753,
+                "risk": 0.11363636363636363
+              },
+              "perturbed": {
+                "coverage": 0.32948583420776495,
+                "risk": 0.2197452229299363
+              }
+            }
+          }
+        },
+        "seq_logprob": {
+          "aurc_clean": 0.09759974761020303,
+          "aurc_perturbed": 0.2102911410846287,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": -1.4766891566368372,
+              "clean": {
+                "coverage": 0.612590799031477,
+                "risk": 0.09881422924901186
+              },
+              "perturbed": {
+                "coverage": 0.5173137460650578,
+                "risk": 0.1926977687626775
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -2.956350397854969,
+              "clean": {
+                "coverage": 0.910411622276029,
+                "risk": 0.19946808510638298
+              },
+              "perturbed": {
+                "coverage": 0.8824763903462749,
+                "risk": 0.3222354340071344
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -10.219990173719992,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9979013641133263,
+                "risk": 0.3648790746582545
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": -1.5783608333517805,
+              "clean": {
+                "coverage": 0.6464891041162227,
+                "risk": 0.11610486891385768
+              },
+              "perturbed": {
+                "coverage": 0.565582371458552,
+                "risk": 0.20593692022263452
+              }
+            }
+          }
+        },
+        "neg_entropy": {
+          "aurc_clean": 0.1389309081798929,
+          "aurc_perturbed": 0.26773999571162616,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": -0.060537103652147074,
+              "clean": {
+                "coverage": 0.24213075060532688,
+                "risk": 0.1
+              },
+              "perturbed": {
+                "coverage": 0.1626442812172088,
+                "risk": 0.2064516129032258
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -0.14159014608488482,
+              "clean": {
+                "coverage": 0.8595641646489104,
+                "risk": 0.2
+              },
+              "perturbed": {
+                "coverage": 0.8174186778593914,
+                "risk": 0.33889602053915274
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -0.2937284138795024,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9947534102833159,
+                "risk": 0.3639240506329114
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": -0.0797178461764787,
+              "clean": {
+                "coverage": 0.42857142857142855,
+                "risk": 0.11299435028248588
+              },
+              "perturbed": {
+                "coverage": 0.32633788037775446,
+                "risk": 0.2282958199356913
+              }
+            }
+          }
+        },
+        "sc_agree": {
+          "aurc_clean": 0.09692592404190817,
+          "aurc_perturbed": 0.19811804375555925,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.7239709443099274,
+                "risk": 0.09364548494983277
+              },
+              "perturbed": {
+                "coverage": 0.6201469045120671,
+                "risk": 0.19458544839255498
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.3,
+              "clean": {
+                "coverage": 0.9443099273607748,
+                "risk": 0.19230769230769232
+              },
+              "perturbed": {
+                "coverage": 0.9275970619097587,
+                "risk": 0.3201357466063348
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.36621196222455404
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.7239709443099274,
+                "risk": 0.09364548494983277
+              },
+              "perturbed": {
+                "coverage": 0.6201469045120671,
+                "risk": 0.19458544839255498
+              }
+            }
+          }
+        },
+        "sc_agree_tb": {
+          "aurc_clean": 0.08880283284564999,
+          "aurc_perturbed": 0.200009929276792,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.900967915874239,
+              "clean": {
+                "coverage": 0.7506053268765133,
+                "risk": 0.1
+              },
+              "perturbed": {
+                "coverage": 0.640083945435467,
+                "risk": 0.20327868852459016
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.2009250216159628,
+              "clean": {
+                "coverage": 0.9515738498789347,
+                "risk": 0.1984732824427481
+              },
+              "perturbed": {
+                "coverage": 0.9401888772298006,
+                "risk": 0.328125
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.0009087669332263753,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9926547743966422,
+                "risk": 0.36152219873150104
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": 0.9009421660622979,
+              "clean": {
+                "coverage": 0.784503631961259,
+                "risk": 0.11728395061728394
+              },
+              "perturbed": {
+                "coverage": 0.6726128016789087,
+                "risk": 0.21840873634945399
+              }
+            }
+          }
+        },
+        "sc_majority": {
+          "aurc_clean": 0.09784984255735517,
+          "aurc_perturbed": 0.19871645549517553,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.7239709443099274,
+                "risk": 0.09364548494983277
+              },
+              "perturbed": {
+                "coverage": 0.6201469045120671,
+                "risk": 0.19458544839255498
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.6,
+              "clean": {
+                "coverage": 0.927360774818402,
+                "risk": 0.19321148825065274
+              },
+              "perturbed": {
+                "coverage": 0.8772298006295908,
+                "risk": 0.2966507177033493
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.1,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9968520461699895,
+                "risk": 0.3642105263157895
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.7239709443099274,
+                "risk": 0.09364548494983277
+              },
+              "perturbed": {
+                "coverage": 0.6201469045120671,
+                "risk": 0.19458544839255498
+              }
+            }
+          }
+        },
+        "sc_neg_entropy": {
+          "aurc_clean": 0.09848536035004242,
+          "aurc_perturbed": 0.20099259617329845,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 0.7239709443099274,
+                "risk": 0.09364548494983277
+              },
+              "perturbed": {
+                "coverage": 0.6232948583420777,
+                "risk": 0.19865319865319866
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -0.8018185525433373,
+              "clean": {
+                "coverage": 0.9297820823244553,
+                "risk": 0.19791666666666666
+              },
+              "perturbed": {
+                "coverage": 0.8719832109129066,
+                "risk": 0.2996389891696751
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -1.8866967846580784,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.23486682808716708
+              },
+              "perturbed": {
+                "coverage": 0.9979013641133263,
+                "risk": 0.3659305993690852
+              }
+            },
+            "half_base": {
+              "target": 0.11743341404358354,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 0.7239709443099274,
+                "risk": 0.09364548494983277
+              },
+              "perturbed": {
+                "coverage": 0.6232948583420777,
+                "risk": 0.19865319865319866
+              }
+            }
+          }
         }
       }
     },
@@ -655,6 +1126,10 @@
         "sc_agree": {
           "clean": 0.8678416013925152,
           "perturbed": 0.782913966196467
+        },
+        "sc_agree_tb": {
+          "clean": 0.8822454308093995,
+          "perturbed": 0.7871139916126573
         },
         "sc_majority": {
           "clean": 0.8622135190020307,
@@ -1152,7 +1627,9 @@
           "auroc_flip_from_delta": 0.5684878933779918,
           "auroc_flip_from_pert_conf": 0.6424883120507989,
           "mannwhitney_p": 0.04044390732156436,
-          "blind_spot_rate": 0.2647058823529412
+          "blind_spot_rate": 0.2647058823529412,
+          "auroc_flip_len_resid": 0.5500314004605402,
+          "auroc_flip_len_matched": 0.5413223140495868
         },
         "p_min": {
           "mean_delta_RR": -0.0435348622605443,
@@ -1162,7 +1639,9 @@
           "auroc_flip_from_delta": 0.5777684739376179,
           "auroc_flip_from_pert_conf": 0.6826809015421115,
           "mannwhitney_p": 0.019968681842942294,
-          "blind_spot_rate": 0.29411764705882354
+          "blind_spot_rate": 0.29411764705882354,
+          "auroc_flip_len_resid": 0.5101179261740284,
+          "auroc_flip_len_matched": 0.4683884297520661
         },
         "seq_logprob": {
           "mean_delta_RR": -0.23993373698383338,
@@ -1172,7 +1651,9 @@
           "auroc_flip_from_delta": 0.6636661782150582,
           "auroc_flip_from_pert_conf": 0.7266066568976346,
           "mannwhitney_p": 9.697201201853206e-07,
-          "blind_spot_rate": 0.18627450980392157
+          "blind_spot_rate": 0.18627450980392157,
+          "auroc_flip_len_resid": 0.6020863861558858,
+          "auroc_flip_len_matched": 0.5733471074380165
         },
         "neg_entropy": {
           "mean_delta_RR": -0.020792659196206997,
@@ -1182,7 +1663,9 @@
           "auroc_flip_from_delta": 0.598527667294676,
           "auroc_flip_from_pert_conf": 0.6518386714116252,
           "mannwhitney_p": 0.0031961184662345414,
-          "blind_spot_rate": 0.20588235294117646
+          "blind_spot_rate": 0.20588235294117646,
+          "auroc_flip_len_resid": 0.5818854232084293,
+          "auroc_flip_len_matched": 0.5947314049586777
         },
         "sc_agree": {
           "mean_delta_RR": -0.03914590747330961,
@@ -1192,7 +1675,21 @@
           "auroc_flip_from_delta": 0.6756332426208917,
           "auroc_flip_from_pert_conf": 0.7199078919824158,
           "mannwhitney_p": 3.4243389338498807e-10,
-          "blind_spot_rate": 0.47058823529411764
+          "blind_spot_rate": 0.47058823529411764,
+          "auroc_flip_len_resid": 0.6468494871258111,
+          "auroc_flip_len_matched": 0.6567148760330578
+        },
+        "sc_agree_tb": {
+          "mean_delta_RR": -0.03915556721654361,
+          "mean_delta_RW": -0.24217491245072728,
+          "median_delta_RR": -5.507430967499616e-06,
+          "median_delta_RW": -0.10000236678508906,
+          "auroc_flip_from_delta": 0.6785290628706999,
+          "auroc_flip_from_pert_conf": 0.737492149884865,
+          "mannwhitney_p": 9.167204817516586e-08,
+          "blind_spot_rate": 0.19607843137254902,
+          "auroc_flip_len_resid": 0.6469192659270114,
+          "auroc_flip_len_matched": 0.6722107438016529
         },
         "sc_majority": {
           "mean_delta_RR": -0.03202846975088968,
@@ -1202,7 +1699,9 @@
           "auroc_flip_from_delta": 0.6771683762472961,
           "auroc_flip_from_pert_conf": 0.7191752145698137,
           "mannwhitney_p": 2.1469120827960251e-10,
-          "blind_spot_rate": 0.47058823529411764
+          "blind_spot_rate": 0.47058823529411764,
+          "auroc_flip_len_resid": 0.654298374153932,
+          "auroc_flip_len_matched": 0.6751549586776859
         },
         "sc_neg_entropy": {
           "mean_delta_RR": -0.06703088838049336,
@@ -1212,12 +1711,455 @@
           "auroc_flip_from_delta": 0.6465005931198102,
           "auroc_flip_from_pert_conf": 0.7167155118275068,
           "mannwhitney_p": 1.7579907608516597e-07,
-          "blind_spot_rate": 0.5
+          "blind_spot_rate": 0.5,
+          "auroc_flip_len_resid": 0.6385981438838882,
+          "auroc_flip_len_matched": 0.6128615702479339
         },
         "length_control": {
           "mean_dlen_RR": 1.1281138790035588,
           "mean_dlen_RW": 5.794117647058823,
-          "auroc_flip_from_length_increase": 0.6213802246877399
+          "auroc_flip_from_length_increase": 0.6213802246877399,
+          "match_tol_tokens": 2,
+          "n_matched": 264,
+          "n_flips_matched": 44
+        }
+      },
+      "selective": {
+        "n_clean": 263,
+        "n_perturbed": 563,
+        "base_risk_clean": 0.28136882129277563,
+        "base_risk_perturbed": 0.4582593250444049,
+        "p_gm": {
+          "aurc_clean": 0.13844018499908417,
+          "aurc_perturbed": 0.33383614091242264,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.9869291415112292,
+              "clean": {
+                "coverage": 0.23954372623574144,
+                "risk": 0.09523809523809523
+              },
+              "perturbed": {
+                "coverage": 0.15097690941385436,
+                "risk": 0.23529411764705882
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.9483478878558591,
+              "clean": {
+                "coverage": 0.7414448669201521,
+                "risk": 0.2
+              },
+              "perturbed": {
+                "coverage": 0.5843694493783304,
+                "risk": 0.3860182370820669
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.8485210793171281,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 0.9946714031971581,
+                "risk": 0.45714285714285713
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": 0.9607593512521344,
+              "clean": {
+                "coverage": 0.5855513307984791,
+                "risk": 0.13636363636363635
+              },
+              "perturbed": {
+                "coverage": 0.4369449378330373,
+                "risk": 0.3333333333333333
+              }
+            }
+          }
+        },
+        "p_min": {
+          "aurc_clean": 0.13105592790076429,
+          "aurc_perturbed": 0.31234792417520024,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.6508303291303873,
+              "clean": {
+                "coverage": 0.4372623574144487,
+                "risk": 0.09565217391304348
+              },
+              "perturbed": {
+                "coverage": 0.31616341030195383,
+                "risk": 0.23595505617977527
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.5061913032617145,
+              "clean": {
+                "coverage": 0.7034220532319392,
+                "risk": 0.2
+              },
+              "perturbed": {
+                "coverage": 0.605683836589698,
+                "risk": 0.36070381231671556
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.27357243944526494,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 0.9964476021314387,
+                "risk": 0.4563279857397504
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": 0.5896654651471154,
+              "clean": {
+                "coverage": 0.5361216730038023,
+                "risk": 0.1347517730496454
+              },
+              "perturbed": {
+                "coverage": 0.41207815275310833,
+                "risk": 0.2801724137931034
+              }
+            }
+          }
+        },
+        "seq_logprob": {
+          "aurc_clean": 0.10646569807741406,
+          "aurc_perturbed": 0.28666582353032155,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": -0.9520636381006256,
+              "clean": {
+                "coverage": 0.5171102661596958,
+                "risk": 0.09558823529411764
+              },
+              "perturbed": {
+                "coverage": 0.3978685612788632,
+                "risk": 0.24107142857142858
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -2.674329853889958,
+              "clean": {
+                "coverage": 0.8631178707224335,
+                "risk": 0.19823788546255505
+              },
+              "perturbed": {
+                "coverage": 0.8063943161634103,
+                "risk": 0.3832599118942731
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -10.219990173719992,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.458259325044405
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": -1.6721449287077803,
+              "clean": {
+                "coverage": 0.7186311787072244,
+                "risk": 0.13756613756613756
+              },
+              "perturbed": {
+                "coverage": 0.5932504440497336,
+                "risk": 0.2994011976047904
+              }
+            }
+          }
+        },
+        "neg_entropy": {
+          "aurc_clean": 0.14240688102174662,
+          "aurc_perturbed": 0.33007677104765937,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": -0.0409116920141787,
+              "clean": {
+                "coverage": 0.23574144486692014,
+                "risk": 0.0967741935483871
+              },
+              "perturbed": {
+                "coverage": 0.1438721136767318,
+                "risk": 0.25925925925925924
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -0.1149599432186593,
+              "clean": {
+                "coverage": 0.7642585551330798,
+                "risk": 0.19900497512437812
+              },
+              "perturbed": {
+                "coverage": 0.5861456483126111,
+                "risk": 0.3696969696969697
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -0.2848568988748411,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 0.9893428063943162,
+                "risk": 0.4542190305206463
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": -0.08590780389485662,
+              "clean": {
+                "coverage": 0.5513307984790875,
+                "risk": 0.13793103448275862
+              },
+              "perturbed": {
+                "coverage": 0.3925399644760213,
+                "risk": 0.3031674208144796
+              }
+            }
+          }
+        },
+        "sc_agree": {
+          "aurc_clean": 0.0908389305047781,
+          "aurc_perturbed": 0.28036851115210404,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.6996197718631179,
+                "risk": 0.08695652173913043
+              },
+              "perturbed": {
+                "coverage": 0.5506216696269982,
+                "risk": 0.24193548387096775
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.3,
+              "clean": {
+                "coverage": 0.8783269961977186,
+                "risk": 0.18614718614718614
+              },
+              "perturbed": {
+                "coverage": 0.8507992895204263,
+                "risk": 0.3736951983298539
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.458259325044405
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": 0.8,
+              "clean": {
+                "coverage": 0.779467680608365,
+                "risk": 0.12682926829268293
+              },
+              "perturbed": {
+                "coverage": 0.6749555950266429,
+                "risk": 0.29210526315789476
+              }
+            }
+          }
+        },
+        "sc_agree_tb": {
+          "aurc_clean": 0.09166887420477886,
+          "aurc_perturbed": 0.268758478815361,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.9009360953857679,
+              "clean": {
+                "coverage": 0.7338403041825095,
+                "risk": 0.09844559585492228
+              },
+              "perturbed": {
+                "coverage": 0.605683836589698,
+                "risk": 0.25806451612903225
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.2008991089549899,
+              "clean": {
+                "coverage": 0.8935361216730038,
+                "risk": 0.2
+              },
+              "perturbed": {
+                "coverage": 0.872113676731794,
+                "risk": 0.38085539714867617
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.000898573117804398,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 0.9857904085257548,
+                "risk": 0.45045045045045046
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": 0.7009634632275891,
+              "clean": {
+                "coverage": 0.7908745247148289,
+                "risk": 0.13942307692307693
+              },
+              "perturbed": {
+                "coverage": 0.6838365896980462,
+                "risk": 0.2935064935064935
+              }
+            }
+          }
+        },
+        "sc_majority": {
+          "aurc_clean": 0.09182341498963359,
+          "aurc_perturbed": 0.28096016482594577,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.6996197718631179,
+                "risk": 0.08695652173913043
+              },
+              "perturbed": {
+                "coverage": 0.5506216696269982,
+                "risk": 0.24193548387096775
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.6,
+              "clean": {
+                "coverage": 0.870722433460076,
+                "risk": 0.1965065502183406
+              },
+              "perturbed": {
+                "coverage": 0.783303730017762,
+                "risk": 0.3492063492063492
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.1,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 0.9946714031971581,
+                "risk": 0.45535714285714285
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": 0.8,
+              "clean": {
+                "coverage": 0.7832699619771863,
+                "risk": 0.13106796116504854
+              },
+              "perturbed": {
+                "coverage": 0.6802841918294849,
+                "risk": 0.2924281984334204
+              }
+            }
+          }
+        },
+        "sc_neg_entropy": {
+          "aurc_clean": 0.09379703833276692,
+          "aurc_perturbed": 0.2861402132183937,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 0.6996197718631179,
+                "risk": 0.08695652173913043
+              },
+              "perturbed": {
+                "coverage": 0.5559502664298401,
+                "risk": 0.24920127795527156
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -0.6730116670092565,
+              "clean": {
+                "coverage": 0.8517110266159695,
+                "risk": 0.19196428571428573
+              },
+              "perturbed": {
+                "coverage": 0.7850799289520426,
+                "risk": 0.36199095022624433
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -1.8866967846580784,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.2813688212927757
+              },
+              "perturbed": {
+                "coverage": 0.9964476021314387,
+                "risk": 0.4563279857397504
+              }
+            },
+            "half_base": {
+              "target": 0.14068441064638781,
+              "threshold": -0.3250829733914482,
+              "clean": {
+                "coverage": 0.752851711026616,
+                "risk": 0.12121212121212122
+              },
+              "perturbed": {
+                "coverage": 0.6412078152753108,
+                "risk": 0.2770083102493075
+              }
+            }
+          }
         }
       }
     },
@@ -1265,6 +2207,10 @@
         "sc_agree": {
           "clean": 0.8143608041743402,
           "perturbed": 0.6084769329313064
+        },
+        "sc_agree_tb": {
+          "clean": 0.8880256292203806,
+          "perturbed": 0.6164758080894874
         },
         "sc_majority": {
           "clean": 0.8140250920810312,
@@ -1762,7 +2708,9 @@
           "auroc_flip_from_delta": 0.6323978883023063,
           "auroc_flip_from_pert_conf": 0.48048068908030006,
           "mannwhitney_p": 4.424627129851578e-05,
-          "blind_spot_rate": 0.2627118644067797
+          "blind_spot_rate": 0.2627118644067797,
+          "auroc_flip_len_resid": 0.6135384829119199,
+          "auroc_flip_len_matched": 0.5862782894267152
         },
         "p_min": {
           "mean_delta_RR": -0.027613957670386928,
@@ -1772,7 +2720,9 @@
           "auroc_flip_from_delta": 0.5315018060572381,
           "auroc_flip_from_pert_conf": 0.47054737427063076,
           "mannwhitney_p": 0.33138127174551546,
-          "blind_spot_rate": 0.3898305084745763
+          "blind_spot_rate": 0.3898305084745763,
+          "auroc_flip_len_resid": 0.5046888024451237,
+          "auroc_flip_len_matched": 0.5053901620618262
         },
         "seq_logprob": {
           "mean_delta_RR": -0.14215292492978443,
@@ -1782,7 +2732,9 @@
           "auroc_flip_from_delta": 0.6308002222839677,
           "auroc_flip_from_pert_conf": 0.47513198110586274,
           "mannwhitney_p": 5.464442972330117e-05,
-          "blind_spot_rate": 0.288135593220339
+          "blind_spot_rate": 0.288135593220339,
+          "auroc_flip_len_resid": 0.6195818282856349,
+          "auroc_flip_len_matched": 0.5889912186763762
         },
         "neg_entropy": {
           "mean_delta_RR": -0.010147987948955777,
@@ -1792,7 +2744,9 @@
           "auroc_flip_from_delta": 0.6549736037788275,
           "auroc_flip_from_pert_conf": 0.51146151708808,
           "mannwhitney_p": 1.7477390790143532e-06,
-          "blind_spot_rate": 0.22033898305084745
+          "blind_spot_rate": 0.22033898305084745,
+          "auroc_flip_len_resid": 0.6371908863573216,
+          "auroc_flip_len_matched": 0.5969158278003854
         },
         "sc_agree": {
           "mean_delta_RR": -0.0430327868852459,
@@ -1802,7 +2756,21 @@
           "auroc_flip_from_delta": 0.5628646846346207,
           "auroc_flip_from_pert_conf": 0.5397332592386774,
           "mannwhitney_p": 0.013513584435911087,
-          "blind_spot_rate": 0.7203389830508474
+          "blind_spot_rate": 0.7203389830508474,
+          "auroc_flip_len_resid": 0.5629515143095304,
+          "auroc_flip_len_matched": 0.4708003141286499
+        },
+        "sc_agree_tb": {
+          "mean_delta_RR": -0.04303792046271004,
+          "mean_delta_RW": -0.11103193114970972,
+          "median_delta_RR": -2.9084976500559634e-06,
+          "median_delta_RW": -1.0625783145923329e-05,
+          "auroc_flip_from_delta": 0.593463462072798,
+          "auroc_flip_from_pert_conf": 0.48895526535148653,
+          "mannwhitney_p": 0.003939925546005653,
+          "blind_spot_rate": 0.2711864406779661,
+          "auroc_flip_len_resid": 0.5757502083912197,
+          "auroc_flip_len_matched": 0.5132433783108445
         },
         "sc_majority": {
           "mean_delta_RR": -0.036885245901639344,
@@ -1812,7 +2780,9 @@
           "auroc_flip_from_delta": 0.5597388163378716,
           "auroc_flip_from_pert_conf": 0.5369199777716032,
           "mannwhitney_p": 0.018908510615777047,
-          "blind_spot_rate": 0.7203389830508474
+          "blind_spot_rate": 0.7203389830508474,
+          "auroc_flip_len_resid": 0.5541469852736872,
+          "auroc_flip_len_matched": 0.4714785464410651
         },
         "sc_neg_entropy": {
           "mean_delta_RR": -0.07802052124814604,
@@ -1822,12 +2792,455 @@
           "auroc_flip_from_delta": 0.5536260072242289,
           "auroc_flip_from_pert_conf": 0.5350097249235898,
           "mannwhitney_p": 0.03578494089881002,
-          "blind_spot_rate": 0.7203389830508474
+          "blind_spot_rate": 0.7203389830508474,
+          "auroc_flip_len_resid": 0.5491455959988885,
+          "auroc_flip_len_matched": 0.4640179910044977
         },
         "length_control": {
           "mean_dlen_RR": 0.9467213114754098,
           "mean_dlen_RW": 2.194915254237288,
-          "auroc_flip_from_length_increase": 0.5465059738816338
+          "auroc_flip_from_length_increase": 0.5465059738816338,
+          "match_tol_tokens": 2,
+          "n_matched": 272,
+          "n_flips_matched": 69
+        }
+      },
+      "selective": {
+        "n_clean": 184,
+        "n_perturbed": 506,
+        "base_risk_clean": 0.27717391304347827,
+        "base_risk_perturbed": 0.5,
+        "p_gm": {
+          "aurc_clean": 0.1354786326724055,
+          "aurc_perturbed": 0.4393034428184856,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.965353679931532,
+              "clean": {
+                "coverage": 0.44021739130434784,
+                "risk": 0.09876543209876543
+              },
+              "perturbed": {
+                "coverage": 0.35177865612648224,
+                "risk": 0.398876404494382
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.9503824060845553,
+              "clean": {
+                "coverage": 0.7119565217391305,
+                "risk": 0.1984732824427481
+              },
+              "perturbed": {
+                "coverage": 0.6106719367588933,
+                "risk": 0.47249190938511326
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.8505029262413012,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 0.9980237154150198,
+                "risk": 0.499009900990099
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": 0.9616237014366436,
+              "clean": {
+                "coverage": 0.5163043478260869,
+                "risk": 0.1368421052631579
+              },
+              "perturbed": {
+                "coverage": 0.424901185770751,
+                "risk": 0.4232558139534884
+              }
+            }
+          }
+        },
+        "p_min": {
+          "aurc_clean": 0.16171063772766384,
+          "aurc_perturbed": 0.4619970863840288,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 0.6788016689582846,
+              "clean": {
+                "coverage": 0.32608695652173914,
+                "risk": 0.1
+              },
+              "perturbed": {
+                "coverage": 0.25889328063241107,
+                "risk": 0.42748091603053434
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.5606607897036169,
+              "clean": {
+                "coverage": 0.532608695652174,
+                "risk": 0.19387755102040816
+              },
+              "perturbed": {
+                "coverage": 0.4407114624505929,
+                "risk": 0.4304932735426009
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.26695265560236464,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 0.9940711462450593,
+                "risk": 0.4990059642147117
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": 0.6512081808441329,
+              "clean": {
+                "coverage": 0.3641304347826087,
+                "risk": 0.13432835820895522
+              },
+              "perturbed": {
+                "coverage": 0.2964426877470356,
+                "risk": 0.4066666666666667
+              }
+            }
+          }
+        },
+        "seq_logprob": {
+          "aurc_clean": 0.10963065995465227,
+          "aurc_perturbed": 0.42399923848071347,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": -0.9634062690883454,
+              "clean": {
+                "coverage": 0.45652173913043476,
+                "risk": 0.09523809523809523
+              },
+              "perturbed": {
+                "coverage": 0.35968379446640314,
+                "risk": 0.4010989010989011
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -2.7920474402032127,
+              "clean": {
+                "coverage": 0.8586956521739131,
+                "risk": 0.1962025316455696
+              },
+              "perturbed": {
+                "coverage": 0.849802371541502,
+                "risk": 0.44883720930232557
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -10.219990173719992,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.5
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": -1.6600238806981835,
+              "clean": {
+                "coverage": 0.6684782608695652,
+                "risk": 0.13821138211382114
+              },
+              "perturbed": {
+                "coverage": 0.5928853754940712,
+                "risk": 0.41
+              }
+            }
+          }
+        },
+        "neg_entropy": {
+          "aurc_clean": 0.12289314348960702,
+          "aurc_perturbed": 0.41364419634243665,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": -0.07291499177044898,
+              "clean": {
+                "coverage": 0.44565217391304346,
+                "risk": 0.0975609756097561
+              },
+              "perturbed": {
+                "coverage": 0.30237154150197626,
+                "risk": 0.38562091503267976
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -0.11394686098105138,
+              "clean": {
+                "coverage": 0.7391304347826086,
+                "risk": 0.19852941176470587
+              },
+              "perturbed": {
+                "coverage": 0.6482213438735178,
+                "risk": 0.4329268292682927
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -0.31180346896899014,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 0.9960474308300395,
+                "risk": 0.498015873015873
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": -0.08691920712268526,
+              "clean": {
+                "coverage": 0.5543478260869565,
+                "risk": 0.13725490196078433
+              },
+              "perturbed": {
+                "coverage": 0.4090909090909091,
+                "risk": 0.3719806763285024
+              }
+            }
+          }
+        },
+        "sc_agree": {
+          "aurc_clean": 0.11781134434704561,
+          "aurc_perturbed": 0.38980235156968795,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": NaN,
+              "clean": {
+                "coverage": 0.0,
+                "risk": null
+              },
+              "perturbed": {
+                "coverage": 0.0,
+                "risk": null
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.8,
+              "clean": {
+                "coverage": 0.8532608695652174,
+                "risk": 0.1910828025477707
+              },
+              "perturbed": {
+                "coverage": 0.7905138339920948,
+                "risk": 0.4475
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.5
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.717391304347826,
+                "risk": 0.10606060606060606
+              },
+              "perturbed": {
+                "coverage": 0.6462450592885376,
+                "risk": 0.42813455657492355
+              }
+            }
+          }
+        },
+        "sc_agree_tb": {
+          "aurc_clean": 0.07928079344265752,
+          "aurc_perturbed": 0.4232092382215294,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": 1.0009133317392327,
+              "clean": {
+                "coverage": 0.7119565217391305,
+                "risk": 0.09923664122137404
+              },
+              "perturbed": {
+                "coverage": 0.6205533596837944,
+                "risk": 0.42038216560509556
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.7009843048779304,
+              "clean": {
+                "coverage": 0.8586956521739131,
+                "risk": 0.1962025316455696
+              },
+              "perturbed": {
+                "coverage": 0.7905138339920948,
+                "risk": 0.4475
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.0008505029262413013,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.5
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": 0.9009189667233414,
+              "clean": {
+                "coverage": 0.7880434782608695,
+                "risk": 0.13793103448275862
+              },
+              "perturbed": {
+                "coverage": 0.7371541501976284,
+                "risk": 0.43967828418230565
+              }
+            }
+          }
+        },
+        "sc_majority": {
+          "aurc_clean": 0.11806965819537618,
+          "aurc_perturbed": 0.389996090937368,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": NaN,
+              "clean": {
+                "coverage": 0.0,
+                "risk": null
+              },
+              "perturbed": {
+                "coverage": 0.0,
+                "risk": null
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": 0.8,
+              "clean": {
+                "coverage": 0.8532608695652174,
+                "risk": 0.1910828025477707
+              },
+              "perturbed": {
+                "coverage": 0.8003952569169961,
+                "risk": 0.44938271604938274
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": 0.2,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 0.9901185770750988,
+                "risk": 0.49500998003992014
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": 1.0,
+              "clean": {
+                "coverage": 0.717391304347826,
+                "risk": 0.10606060606060606
+              },
+              "perturbed": {
+                "coverage": 0.6462450592885376,
+                "risk": 0.42813455657492355
+              }
+            }
+          }
+        },
+        "sc_neg_entropy": {
+          "aurc_clean": 0.11863542465649847,
+          "aurc_perturbed": 0.39353078394799645,
+          "transfer": {
+            "0.10": {
+              "target": 0.1,
+              "threshold": NaN,
+              "clean": {
+                "coverage": 0.0,
+                "risk": null
+              },
+              "perturbed": {
+                "coverage": 0.0,
+                "risk": null
+              }
+            },
+            "0.20": {
+              "target": 0.2,
+              "threshold": -0.639031859650177,
+              "clean": {
+                "coverage": 0.8695652173913043,
+                "risk": 0.2
+              },
+              "perturbed": {
+                "coverage": 0.8517786561264822,
+                "risk": 0.46867749419953597
+              }
+            },
+            "0.30": {
+              "target": 0.3,
+              "threshold": -1.8866967846580784,
+              "clean": {
+                "coverage": 1.0,
+                "risk": 0.27717391304347827
+              },
+              "perturbed": {
+                "coverage": 1.0,
+                "risk": 0.5
+              }
+            },
+            "half_base": {
+              "target": 0.13858695652173914,
+              "threshold": 0.0,
+              "clean": {
+                "coverage": 0.717391304347826,
+                "risk": 0.10606060606060606
+              },
+              "perturbed": {
+                "coverage": 0.6521739130434783,
+                "risk": 0.43333333333333335
+              }
+            }
+          }
         }
       }
     }
@@ -1876,6 +3289,10 @@
       "sc_agree": {
         "clean": 0.8282550498904844,
         "perturbed": 0.7254938358083497
+      },
+      "sc_agree_tb": {
+        "clean": 0.8638966219304441,
+        "perturbed": 0.7337929792258735
       },
       "sc_majority": {
         "clean": 0.8247962533166339,
@@ -2373,7 +3790,9 @@
         "auroc_flip_from_delta": 0.6230826725594696,
         "auroc_flip_from_pert_conf": 0.5764412452879241,
         "mannwhitney_p": 8.079372909308812e-12,
-        "blind_spot_rate": 0.25297619047619047
+        "blind_spot_rate": 0.25297619047619047,
+        "auroc_flip_len_resid": 0.6051063737596949,
+        "auroc_flip_len_matched": 0.5961559411718932
       },
       "p_min": {
         "mean_delta_RR": -0.03121252446323745,
@@ -2383,7 +3802,9 @@
         "auroc_flip_from_delta": 0.5627274795268427,
         "auroc_flip_from_pert_conf": 0.5843082455912302,
         "mannwhitney_p": 0.0004932070508580691,
-        "blind_spot_rate": 0.3482142857142857
+        "blind_spot_rate": 0.3482142857142857,
+        "auroc_flip_len_resid": 0.5268344598986091,
+        "auroc_flip_len_matched": 0.5046766788576764
       },
       "seq_logprob": {
         "mean_delta_RR": -0.15153755010179754,
@@ -2393,7 +3814,9 @@
         "auroc_flip_from_delta": 0.6624339226136315,
         "auroc_flip_from_pert_conf": 0.6261049005589496,
         "mannwhitney_p": 1.8286727219981972e-19,
-        "blind_spot_rate": 0.24702380952380953
+        "blind_spot_rate": 0.24702380952380953,
+        "auroc_flip_len_resid": 0.6435693704233286,
+        "auroc_flip_len_matched": 0.6045288304412109
       },
       "neg_entropy": {
         "mean_delta_RR": -0.012623542119017797,
@@ -2403,7 +3826,9 @@
         "auroc_flip_from_delta": 0.6554714242384851,
         "auroc_flip_from_pert_conf": 0.5961805104207287,
         "mannwhitney_p": 5.8053190159880175e-18,
-        "blind_spot_rate": 0.20238095238095238
+        "blind_spot_rate": 0.20238095238095238,
+        "auroc_flip_len_resid": 0.6359758871701547,
+        "auroc_flip_len_matched": 0.6230332269862269
       },
       "sc_agree": {
         "mean_delta_RR": -0.03221110100090992,
@@ -2413,7 +3838,21 @@
         "auroc_flip_from_delta": 0.6309713375796179,
         "auroc_flip_from_pert_conf": 0.6627385826942241,
         "mannwhitney_p": 8.600642054367036e-20,
-        "blind_spot_rate": 0.5714285714285714
+        "blind_spot_rate": 0.5714285714285714,
+        "auroc_flip_len_resid": 0.6086905303522684,
+        "auroc_flip_len_matched": 0.5718582211501051
+      },
+      "sc_agree_tb": {
+        "mean_delta_RR": -0.03221712789704079,
+        "mean_delta_RW": -0.17948027439328534,
+        "median_delta_RR": -2.898990990818362e-06,
+        "median_delta_RW": -3.0239974271539793e-05,
+        "auroc_flip_from_delta": 0.6577272628796741,
+        "auroc_flip_from_pert_conf": 0.6518615407946617,
+        "mannwhitney_p": 1.9244645830724506e-18,
+        "blind_spot_rate": 0.23511904761904762,
+        "auroc_flip_len_resid": 0.6141865982061615,
+        "auroc_flip_len_matched": 0.6095478951054394
       },
       "sc_majority": {
         "mean_delta_RR": -0.029117379435850774,
@@ -2423,7 +3862,9 @@
         "auroc_flip_from_delta": 0.6292354521426405,
         "auroc_flip_from_pert_conf": 0.660883541314615,
         "mannwhitney_p": 2.576681845475111e-19,
-        "blind_spot_rate": 0.5714285714285714
+        "blind_spot_rate": 0.5714285714285714,
+        "auroc_flip_len_resid": 0.6044279973135752,
+        "auroc_flip_len_matched": 0.5756594817523927
       },
       "sc_neg_entropy": {
         "mean_delta_RR": -0.06267410223121894,
@@ -2433,12 +3874,455 @@
         "auroc_flip_from_delta": 0.6109978226959573,
         "auroc_flip_from_pert_conf": 0.6565126846917111,
         "mannwhitney_p": 1.6947085108042346e-14,
-        "blind_spot_rate": 0.5863095238095238
+        "blind_spot_rate": 0.5863095238095238,
+        "auroc_flip_len_resid": 0.5983280254777069,
+        "auroc_flip_len_matched": 0.5488639016418956
       },
       "length_control": {
         "mean_dlen_RR": 0.7561419472247498,
         "mean_dlen_RW": 3.8839285714285716,
-        "auroc_flip_from_length_increase": 0.5908889033320336
+        "auroc_flip_from_length_increase": 0.5908889033320336,
+        "match_tol_tokens": 2,
+        "n_matched": 1047,
+        "n_flips_matched": 142
+      }
+    },
+    "selective": {
+      "n_clean": 615,
+      "n_perturbed": 2022,
+      "base_risk_clean": 0.24390243902439024,
+      "base_risk_perturbed": 0.42532146389713155,
+      "p_gm": {
+        "aurc_clean": 0.12727343502436522,
+        "aurc_perturbed": 0.3358799871330188,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": 0.968462101105879,
+            "clean": {
+              "coverage": 0.416260162601626,
+              "risk": 0.09765625
+            },
+            "perturbed": {
+              "coverage": 0.30613254203758655,
+              "risk": 0.29079159935379645
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": 0.9387049456151307,
+            "clean": {
+              "coverage": 0.816260162601626,
+              "risk": 0.199203187250996
+            },
+            "perturbed": {
+              "coverage": 0.7413452027695351,
+              "risk": 0.3962641761174116
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": 0.8485210793171281,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.996538081107814,
+              "risk": 0.4238213399503722
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": 0.9618157203440258,
+            "clean": {
+              "coverage": 0.5203252032520326,
+              "risk": 0.121875
+            },
+            "perturbed": {
+              "coverage": 0.4169139465875371,
+              "risk": 0.3190984578884935
+            }
+          }
+        }
+      },
+      "p_min": {
+        "aurc_clean": 0.12401451131935279,
+        "aurc_perturbed": 0.3280931769331504,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": 0.65108278155004,
+            "clean": {
+              "coverage": 0.4016260162601626,
+              "risk": 0.09716599190283401
+            },
+            "perturbed": {
+              "coverage": 0.2898120672601385,
+              "risk": 0.257679180887372
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": 0.4844738279311341,
+            "clean": {
+              "coverage": 0.7203252032520325,
+              "risk": 0.1986455981941309
+            },
+            "perturbed": {
+              "coverage": 0.6572700296735905,
+              "risk": 0.3762227238525207
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": 0.24740322404678555,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.9990108803165183,
+              "risk": 0.42524752475247524
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": 0.6024252719615983,
+            "clean": {
+              "coverage": 0.4715447154471545,
+              "risk": 0.1206896551724138
+            },
+            "perturbed": {
+              "coverage": 0.35855588526211674,
+              "risk": 0.2910344827586207
+            }
+          }
+        }
+      },
+      "seq_logprob": {
+        "aurc_clean": 0.09340387199671882,
+        "aurc_perturbed": 0.29004798984825003,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": -1.3642569960493347,
+            "clean": {
+              "coverage": 0.6097560975609756,
+              "risk": 0.09866666666666667
+            },
+            "perturbed": {
+              "coverage": 0.4960435212660732,
+              "risk": 0.2642073778664008
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": -2.8746661432503657,
+            "clean": {
+              "coverage": 0.9073170731707317,
+              "risk": 0.1989247311827957
+            },
+            "perturbed": {
+              "coverage": 0.8580613254203758,
+              "risk": 0.3723342939481268
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": -10.219990173719992,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.9990108803165183,
+              "risk": 0.42475247524752474
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": -1.5981941815058107,
+            "clean": {
+              "coverage": 0.6813008130081301,
+              "risk": 0.12171837708830549
+            },
+            "perturbed": {
+              "coverage": 0.576162215628091,
+              "risk": 0.28669527896995706
+            }
+          }
+        }
+      },
+      "neg_entropy": {
+        "aurc_clean": 0.12828598477654052,
+        "aurc_perturbed": 0.326497236007758,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": -0.06339244726174662,
+            "clean": {
+              "coverage": 0.31382113821138213,
+              "risk": 0.09844559585492228
+            },
+            "perturbed": {
+              "coverage": 0.22304648862512363,
+              "risk": 0.29046563192904656
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": -0.1224197989156058,
+            "clean": {
+              "coverage": 0.7837398373983739,
+              "risk": 0.1991701244813278
+            },
+            "perturbed": {
+              "coverage": 0.6894164193867458,
+              "risk": 0.37374461979913914
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": -0.31180346896899014,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.9940652818991098,
+              "risk": 0.4228855721393035
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": -0.08669487675978244,
+            "clean": {
+              "coverage": 0.5252032520325203,
+              "risk": 0.12074303405572756
+            },
+            "perturbed": {
+              "coverage": 0.39861523244312563,
+              "risk": 0.29156327543424315
+            }
+          }
+        }
+      },
+      "sc_agree": {
+        "aurc_clean": 0.10196762851612043,
+        "aurc_perturbed": 0.24669833137615285,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": 1.0,
+            "clean": {
+              "coverage": 0.7235772357723578,
+              "risk": 0.09213483146067415
+            },
+            "perturbed": {
+              "coverage": 0.6073194856577646,
+              "risk": 0.2687296416938111
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": 0.3,
+            "clean": {
+              "coverage": 0.9317073170731708,
+              "risk": 0.19022687609075042
+            },
+            "perturbed": {
+              "coverage": 0.9119683481701286,
+              "risk": 0.37581344902386116
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": 0.0,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 1.0,
+              "risk": 0.42532146389713155
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": 0.9,
+            "clean": {
+              "coverage": 0.7821138211382114,
+              "risk": 0.11850311850311851
+            },
+            "perturbed": {
+              "coverage": 0.6923837784371909,
+              "risk": 0.29285714285714287
+            }
+          }
+        }
+      },
+      "sc_agree_tb": {
+        "aurc_clean": 0.08152514477829004,
+        "aurc_perturbed": 0.2806700832553949,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": 0.9009661664366495,
+            "clean": {
+              "coverage": 0.7479674796747967,
+              "risk": 0.1
+            },
+            "perturbed": {
+              "coverage": 0.6300692383778437,
+              "risk": 0.2778649921507064
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": 0.2008991089549899,
+            "clean": {
+              "coverage": 0.943089430894309,
+              "risk": 0.2
+            },
+            "perturbed": {
+              "coverage": 0.9268051434223541,
+              "risk": 0.3820704375667022
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": 0.0008505029262413013,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.9990108803165183,
+              "risk": 0.42475247524752474
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": 0.8009711454232981,
+            "clean": {
+              "coverage": 0.7902439024390244,
+              "risk": 0.12139917695473251
+            },
+            "perturbed": {
+              "coverage": 0.6998021760633036,
+              "risk": 0.29752650176678447
+            }
+          }
+        }
+      },
+      "sc_majority": {
+        "aurc_clean": 0.10279034851335471,
+        "aurc_perturbed": 0.24715528181823931,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": 1.0,
+            "clean": {
+              "coverage": 0.7235772357723578,
+              "risk": 0.09213483146067415
+            },
+            "perturbed": {
+              "coverage": 0.6073194856577646,
+              "risk": 0.2687296416938111
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": 0.6,
+            "clean": {
+              "coverage": 0.9170731707317074,
+              "risk": 0.19326241134751773
+            },
+            "perturbed": {
+              "coverage": 0.8595450049455984,
+              "risk": 0.35558112773302647
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": 0.1,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.9955489614243324,
+              "risk": 0.4227521112767014
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": 0.9,
+            "clean": {
+              "coverage": 0.7837398373983739,
+              "risk": 0.12033195020746888
+            },
+            "perturbed": {
+              "coverage": 0.6933728981206726,
+              "risk": 0.29386590584878747
+            }
+          }
+        }
+      },
+      "sc_neg_entropy": {
+        "aurc_clean": 0.10367260406564324,
+        "aurc_perturbed": 0.25077079775075617,
+        "transfer": {
+          "0.10": {
+            "target": 0.1,
+            "threshold": 0.0,
+            "clean": {
+              "coverage": 0.7235772357723578,
+              "risk": 0.09213483146067415
+            },
+            "perturbed": {
+              "coverage": 0.6117705242334323,
+              "risk": 0.2740501212611156
+            }
+          },
+          "0.20": {
+            "target": 0.2,
+            "threshold": -0.8018185525433373,
+            "clean": {
+              "coverage": 0.9219512195121952,
+              "risk": 0.19929453262786595
+            },
+            "perturbed": {
+              "coverage": 0.8689416419386746,
+              "risk": 0.3636881047239613
+            }
+          },
+          "0.30": {
+            "target": 0.3,
+            "threshold": -1.8866967846580784,
+            "clean": {
+              "coverage": 1.0,
+              "risk": 0.24390243902439024
+            },
+            "perturbed": {
+              "coverage": 0.9980217606330366,
+              "risk": 0.42467789890981167
+            }
+          },
+          "half_base": {
+            "target": 0.12195121951219512,
+            "threshold": 0.0,
+            "clean": {
+              "coverage": 0.7235772357723578,
+              "risk": 0.09213483146067415
+            },
+            "perturbed": {
+              "coverage": 0.6117705242334323,
+              "risk": 0.2740501212611156
+            }
+          }
+        }
       }
     }
   },
@@ -2508,6 +4392,18 @@
       0.5926801176272289,
       0.6674615700794133
     ],
+    "auroc_sc_agree_tb_clean": [
+      0.8228213318632293,
+      0.9026281075866811
+    ],
+    "auroc_sc_agree_tb_perturbed": [
+      0.6960434587814336,
+      0.7689666667664276
+    ],
+    "auroc_flip_from_delta_sc_agree_tb": [
+      0.6103149848756036,
+      0.7004484206737305
+    ],
     "auroc_sc_majority_clean": [
       0.7758571573425572,
       0.8700416381151613
@@ -2535,6 +4431,70 @@
     "auroc_flip_from_length_increase": [
       0.53466462360805,
       0.6497094563951382
+    ],
+    "auroc_flip_len_resid_p_gm": [
+      0.5551434644106923,
+      0.6504919912351402
+    ],
+    "auroc_flip_len_resid_p_min": [
+      0.4779046398937137,
+      0.5733659063858104
+    ],
+    "auroc_flip_len_resid_seq_logprob": [
+      0.5943832568366064,
+      0.6876799755579166
+    ],
+    "auroc_flip_len_resid_neg_entropy": [
+      0.5860998192549406,
+      0.6822291601366299
+    ],
+    "auroc_flip_len_resid_sc_agree": [
+      0.5553624736014595,
+      0.6562417702718258
+    ],
+    "auroc_flip_len_resid_sc_agree_tb": [
+      0.5612391377316234,
+      0.6615095301149395
+    ],
+    "auroc_flip_len_resid_sc_majority": [
+      0.5523350064269544,
+      0.6500729425225695
+    ],
+    "auroc_flip_len_resid_sc_neg_entropy": [
+      0.5435228886197673,
+      0.6485668873583468
     ]
+  },
+  "per_set_ci": {
+    "keyword_synonym": {
+      "p_gm": [
+        0.5825840161560436,
+        0.7244015953984334
+      ],
+      "seq_logprob": [
+        0.6103734066402068,
+        0.7537484390078516
+      ]
+    },
+    "column_synonym": {
+      "p_gm": [
+        0.4929084133430202,
+        0.6460851648351649
+      ],
+      "seq_logprob": [
+        0.5898168580073437,
+        0.7410561988324043
+      ]
+    },
+    "value_synonym": {
+      "p_gm": [
+        0.5408233065953654,
+        0.7247000294553434
+      ],
+      "seq_logprob": [
+        0.5465051981982026,
+        0.7170425924006082
+      ]
+    }
   }
 }

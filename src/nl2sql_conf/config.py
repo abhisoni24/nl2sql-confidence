@@ -7,7 +7,7 @@ Later sources win. This mirrors Hydra's defaults list without the dependency.
 
 Example::
 
-    cfg = load_config("configs/experiment/cp1_pilot.yaml", ["data.pairs_per_set=20"])
+    cfg = load_config("configs/experiment/cp2_e1_qwen2.5-coder-0.5b.yaml", ["generation.batch_size=8"])
     cfg.model.hf_id  # 'Qwen/Qwen2.5-Coder-0.5B-Instruct'
 """
 

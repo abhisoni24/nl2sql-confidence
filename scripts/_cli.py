@@ -12,7 +12,7 @@ from nl2sql_conf.config import load_config
 def parse(description: str, extra_args: callable = None) -> tuple[argparse.Namespace, DictConfig]:
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--config", required=True, help="experiment YAML, e.g. "
-                        "configs/experiment/cp1_pilot.yaml")
+                        "configs/experiment/cp2_e1_qwen2.5-coder-0.5b.yaml")
     if extra_args:
         extra_args(parser)
     parser.add_argument("overrides", nargs="*", help="dotlist overrides, e.g. "

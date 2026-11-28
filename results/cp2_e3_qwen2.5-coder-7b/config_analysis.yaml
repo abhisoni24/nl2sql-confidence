@@ -2,7 +2,7 @@ seed: 42
 paths:
   raw_dir: data/raw
   processed_dir: data/processed
-  results_root: /content/cp2_runs/results
+  results_root: results
 run_name: cp2_e3_qwen2.5-coder-7b
 data:
   name: drspider_nlq_pilot3_all
@@ -39,7 +39,7 @@ prompt:
   stop_string: '```'
 generation:
   max_new_tokens: 192
-  batch_size: 64
+  batch_size: 32
   loop_guard:
     enabled: true
     ngram: 10
@@ -86,12 +86,23 @@ analysis:
   - seq_logprob
   - neg_entropy
   - sc_agree
+  - sc_agree_tb
   - sc_majority
   - sc_neg_entropy
   calibrated_metrics:
   - p_gm
   - sc_agree
   - sc_majority
+  per_set_ci_metrics:
+  - p_gm
+  - seq_logprob
+  - seq_len_lr
+  - probe_lr
+  length_match_tol: 2
+  risk_targets:
+  - 0.1
+  - 0.2
+  - 0.3
   cluster_key: spider_qid
   ece_bins: 10
   bootstrap_resamples: 1000

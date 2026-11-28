@@ -96,6 +96,8 @@ def bootstrap_ci(
     """
     rng = np.random.default_rng(seed)
     n = len(arrays[0])
+    if n == 0:
+        return float("nan"), float("nan")
     if groups is not None:
         _, inverse = np.unique(np.asarray(groups), return_inverse=True)
         members = [np.flatnonzero(inverse == g) for g in range(inverse.max() + 1)]

@@ -1,0 +1,13 @@
+# CP3 pilot gate (C1): qwen2.5-coder-7b on 40 Advising queries. Go if 7B anchor accuracy >= ~25%.
+defaults:
+  - base
+  - data/advising
+  - prompt/zero_shot_fence_advising
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp3_advising_common
+  - model/gpu/qwen2.5-coder-7b
+
+run_name: cp3_pilot_adv_qwen2.5-coder-7b_v2
+data: {max_groups: 40}
+features: {enabled: false}

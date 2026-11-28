@@ -1,0 +1,60 @@
+seed: 42
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_root: results
+run_name: ft_lora_syn_qwen2.5-coder-1.5b
+prompt:
+  system: You are an expert in SQLite. Given a database schema and a question, write
+    one SQLite query that answers the question.
+  user_template: 'Database schema:
+
+    {schema}
+
+
+    Question: {question}
+
+
+    Return only the SQL query.'
+  assistant_prefix: '```sql
+
+    '
+  stop_string: '```'
+model:
+  hf_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+  family: qwen2.5-coder
+  params_b: 1.54
+  revision: 2e1fd397ee46e1388853d2af2c993145b0f1098a
+  dtype: bfloat16
+  device: auto
+generation:
+  batch_size: 64
+lora_train:
+  syn_url: https://raw.githubusercontent.com/ygan/Spider-Syn/0b996a57b7e329c14c300a8fb13661da128a9ddc/Spider-Syn/train_spider.json
+  syn_sha256: f045467b2ec33df51362dddfcb9a9424470e3c0c5bacc2e2469805627300964a
+  tables_url: https://raw.githubusercontent.com/ygan/Spider-Syn/0b996a57b7e329c14c300a8fb13661da128a9ddc/preprocessed_dataset/tables.json
+  tables_sha256: 50d118798901e5961f5f32a08bb2032224cec837a2c6da711d129a4a77ef56ff
+  spider_url: https://drive.usercontent.google.com/download?id=1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J&export=download&confirm=t
+  spider_archive: spider_data.zip
+  mix: syn
+  syn_prob: 0.5
+  epochs: 2
+  lr: 0.0002
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+  batch_size: 2
+  grad_accum: 8
+  max_len: 2048
+  log_every: 20
+  seed: 42

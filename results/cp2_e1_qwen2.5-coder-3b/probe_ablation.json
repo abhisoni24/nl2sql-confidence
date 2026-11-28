@@ -1,26 +1,26 @@
 {
   "layer0.5_last_prompt": {
-    "auroc_clean": 0.6565187078782244,
-    "auroc_perturbed": 0.592058293902004
+    "auroc_clean": 0.6831609364243464,
+    "auroc_perturbed": 0.6110580704219905
   },
   "layer0.5_sql_mean": {
-    "auroc_clean": 0.7497489684686858,
-    "auroc_perturbed": 0.7248701022421062
+    "auroc_clean": 0.7489684686857347,
+    "auroc_perturbed": 0.7235069816015781
   },
   "layer0.75_last_prompt": {
-    "auroc_clean": 0.751494130904722,
-    "auroc_perturbed": 0.7128411830688104
+    "auroc_clean": 0.7521825492526057,
+    "auroc_perturbed": 0.7129290708818435
   },
   "layer0.75_sql_mean": {
-    "auroc_clean": 0.8228090099491798,
-    "auroc_perturbed": 0.7916420623767099
+    "auroc_clean": 0.8237429787905761,
+    "auroc_perturbed": 0.7921357598105577
   },
   "layer1.0_last_prompt": {
-    "auroc_clean": 0.7256324021415511,
-    "auroc_perturbed": 0.6894815048800299
+    "auroc_clean": 0.7294603589422035,
+    "auroc_perturbed": 0.6924273582513549
   },
   "layer1.0_sql_mean": {
-    "auroc_clean": 0.7752774501335181,
-    "auroc_perturbed": 0.7474977759440956
+    "auroc_clean": 0.7765183570918053,
+    "auroc_perturbed": 0.7483335697064245
   }
 }
