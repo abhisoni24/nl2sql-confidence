@@ -151,15 +151,20 @@ p9() {   # models deferred to the end (CP3_LATE_MODELS, e.g. a slow model on a s
   MODELS="$saved"; EXTRA="$savedx"; return $rc
 }
 
-p10() {   # Advising test suite, ts_ok analysis, all-pairs under both labels (CPU only)
+p10() {   # Advising test suite, ts_ok analysis, all-pairs under both labels, with and
+          # without trivial-answer gold queries (CPU only)
   local runs c r
   runs=$(ls -d results/cp3_${DS}_* results/cp3_ft_*_${DS}_* 2>/dev/null | xargs -n1 basename | grep -v "_e3_")
   $PY scripts/advising_test_suite.py || return 1
+  $PY scripts/advising_trivial_gold.py --config configs/experiment/cp3_adv_qwen2.5-coder-7b.yaml || return 1
   for r in $runs; do
     c=configs/experiment/$r.yaml
     [ -f results/$r/labeled.jsonl ] || continue
     $PY scripts/analyze.py --config $c 'analysis.labels=[ts_ok]' || return 1
-    for lab in exec_ok ts_ok; do $PY scripts/all_pairs_t2s.py --config $c --label $lab || return 1; done
+    for lab in exec_ok ts_ok; do
+      $PY scripts/all_pairs_t2s.py --config $c --label $lab || return 1
+      $PY scripts/all_pairs_t2s.py --config $c --label $lab --exclude-trivial || return 1
+    done
   done
 }
 

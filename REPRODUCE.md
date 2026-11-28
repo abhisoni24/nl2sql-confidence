@@ -35,7 +35,7 @@ On Google Colab, use the system Python and `pip install -r colab/requirements-co
 | B p5 | LoRA training, standard and rewording arms | `results/ft_lora_{std,syn}_qwen2.5-coder-1.5b/` |
 | B p6 | LoRA evaluation on Dr.Spider and Advising | `results/cp3_ft_{std,syn}_{drs,adv}_qwen2.5-coder-1.5b/` |
 | B p8 | Advising sampling for Qwen 7B on the clean-correct subset (`scripts/e3_subset.py`) | `results/cp3_e3_adv_qwen2.5-coder-7b/` |
-| B p10 | Advising test suite, analysis under the test-suite label, all-pairs flip analysis | `ts_advising*.json*`, `analysis_ts_ok/`, `all_pairs*.json`, `results/final/advising_test_suite.md` |
+| B p10 | Advising test suite, analysis under the test-suite label, all-pairs flip analysis with and without trivial-answer gold queries | `ts_advising*.json*`, `analysis_ts_ok/`, `all_pairs*.json` (`*_nontrivial` without them), `results/final/advising_test_suite.md`, `results/final/advising_trivial_gold.json` |
 | B p7 | final tables | `results/final/FINAL_SUMMARY.md`, `cross_dataset.csv`, `lora.csv` |
 | C | `scripts/make_figures.py`, `scripts/analysis_numbers.py` | `results/final/figures/fig_*.pdf`, Section V numbers on stdout |
 
@@ -56,6 +56,8 @@ with an error on any mismatch; the pipeline calls it after each analysis.
 | Table V (LoRA) | `FINAL_SUMMARY.md` section 6, `all_pairs.json` | `final_summary.py` |
 | Table VI (sampling) | `FINAL_SUMMARY.md` section 7 | `score_consistency.py`, `add_tiebreak.py`, `analyze.py` |
 | Advising test suite | `results/final/advising_test_suite.md` | `advising_test_suite.py`, `all_pairs_t2s.py --label ts_ok` |
+| Section V-E (manual audit of flips) | `results/final/flip_audit.csv` (50 Dr.Spider and 50 Advising flips of Qwen 7B, with categories) | sample drawn by `flip_audit_sample.py` (seed 0); categories assigned by reading each item |
+| Section V-E (Advising without trivial-answer queries) | `results/final/advising_trivial_gold.json`, `results/<run>/all_pairs*_nontrivial.json` | `advising_trivial_gold.py`, `all_pairs_t2s.py --exclude-trivial` |
 | Fig. 5 and Section V numbers | | `scripts/make_figures.py`, `scripts/analysis_numbers.py` |
 | probe ablation, per-set tables | `results/cp2_e1_*/probe_ablation.json`, `results/cp2_summary/<label>/` | `augment.py`, `compare_models.py` |
 

@@ -88,7 +88,9 @@ Every run saves its fully resolved config next to its outputs.
 | CP3 | `train_lora.py` | LoRA arms (standard, rewording) |
 | CP3 | `e3_subset.py` | Advising sampling restricted to clean-correct pairs |
 | CP3 | `advising_test_suite.py` | Advising test-suite labels (`ts_ok`), CPU only |
-| CP3 | `all_pairs_t2s.py` | all-pairs flip analysis for Advising (`--label exec_ok` or `ts_ok`) |
+| CP3 | `all_pairs_t2s.py` | all-pairs flip analysis for Advising (`--label exec_ok` or `ts_ok`; `--exclude-trivial` drops gold queries with an empty, 0 or NULL answer) |
+| CP3 | `advising_trivial_gold.py` | lists Advising gold queries with a trivial answer -> `results/final/advising_trivial_gold.json` |
+| audit | `flip_audit_sample.py` | draws the 100 flips of the manual audit; categories in `results/final/flip_audit.csv` |
 | CP3 | `final_summary.py` | `results/final/FINAL_SUMMARY.md` (all paper tables) |
 | CP3 | `pilot_gate.py`, `run_cp3_all.sh` | Advising pilot gate; stage B driver (phases p0 to p10) |
 | all | `env_report.py`, `ensure_data.py`, `reproduce.sh` | environment record; data check; one-command replication |
