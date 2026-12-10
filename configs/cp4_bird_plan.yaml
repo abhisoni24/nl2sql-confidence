@@ -1,0 +1,12 @@
+# BIRD-Persona run order (scripts/run_cp2.py --plan configs/cp4_bird_plan.yaml): six models,
+# then sampling agreement for Qwen 7B on the pairs whose original it answered correctly.
+e1_runs:
+  - configs/experiment/cp4_bird_qwen2.5-coder-7b.yaml
+  - configs/experiment/cp4_bird_qwen2.5-coder-0.5b.yaml
+  - configs/experiment/cp4_bird_qwen2.5-coder-1.5b.yaml
+  - configs/experiment/cp4_bird_qwen2.5-coder-3b.yaml
+  - configs/experiment/cp4_bird_deepseek-coder-6.7b.yaml
+  - configs/experiment/cp4_bird_qwen2.5-coder-14b.yaml
+e3_run: configs/experiment/cp4_e3_bird_qwen2.5-coder-7b.yaml
+e3_after: configs/experiment/cp4_bird_qwen2.5-coder-7b.yaml
+summary_dir: cp4_bird_summary

@@ -1,0 +1,12 @@
+# LoRA "std" model evaluated on BIRD-Persona (same protocol as cp4_bird_*).
+defaults:
+  - base
+  - data/bird_persona
+  - prompt/zero_shot_fence_bird
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp4_bird_common
+  - model/gpu/qwen2.5-coder-1.5b
+
+run_name: cp4_ft_std_bird_qwen2.5-coder-1.5b
+model: {adapter_path: results/ft_lora_std_qwen2.5-coder-1.5b/adapter}

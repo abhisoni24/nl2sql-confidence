@@ -1,0 +1,7 @@
+# LoRA arms evaluated on BIRD-Persona (run with --skip-e3). The base row is cp4_bird_qwen2.5-coder-1.5b.
+e1_runs:
+  - configs/experiment/cp4_ft_std_bird_qwen2.5-coder-1.5b.yaml
+  - configs/experiment/cp4_ft_syn_bird_qwen2.5-coder-1.5b.yaml
+e3_run: configs/experiment/cp4_ft_std_bird_qwen2.5-coder-1.5b.yaml
+e3_after: configs/experiment/cp4_ft_std_bird_qwen2.5-coder-1.5b.yaml
+summary_dir: cp4_ft_summary

@@ -46,7 +46,8 @@ def main() -> None:
         key = (p["db_id"], p["gold_sql"])
         if key not in gold_cache:
             # Gold must execute; a failure here is a data problem, not a model error.
-            gold_cache[key] = execute(db, p["gold_sql"], ev.timeout_s)
+            # Gold queries are known to run; BIRD needs a longer budget for a few of them.
+            gold_cache[key] = execute(db, p["gold_sql"], ev.get("gold_timeout_s", ev.timeout_s))
 
         error = None
         if not p["pred_sql"]:

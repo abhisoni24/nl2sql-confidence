@@ -1,0 +1,16 @@
+# The CP2 zero-shot prompt with one added sentence for BIRD's evidence line, which
+# follows the question (standard BIRD setting; identical for a task's three wordings).
+prompt:
+  system: >-
+    You are an expert in SQLite. Given a database schema and a question,
+    write one SQLite query that answers the question.
+  user_template: |-
+    Database schema:
+    {schema}
+
+    Question: {question}
+
+    Use the evidence, if given, to map the question to the schema.
+    Return only the SQL query.
+  assistant_prefix: "```sql\n"
+  stop_string: "```"

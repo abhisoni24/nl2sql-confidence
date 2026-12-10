@@ -130,6 +130,9 @@ def db_path(cfg: DictConfig, db_id: str) -> Path:
     if is_t2s(cfg):
         from .text2sql_data import t2s_db_path
         return t2s_db_path(cfg)
+    if cfg.data.get("source") == "bird_persona":
+        from .bird_persona import bird_db_path
+        return bird_db_path(cfg, db_id)
     base = repo_path(cfg.paths.raw_dir) / cfg.data.extract_dir / cfg.data.db_subdir
     return base / db_id / f"{db_id}.sqlite"
 

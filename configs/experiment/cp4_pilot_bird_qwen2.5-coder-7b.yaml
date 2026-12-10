@@ -1,0 +1,14 @@
+# Pilot: qwen2.5-coder-7b on 100 BIRD-Persona tasks (300 questions), no features.
+# Go if accuracy on original questions is at least 25% (the gate used for Advising).
+defaults:
+  - base
+  - data/bird_persona
+  - prompt/zero_shot_fence_bird
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp4_bird_common
+  - model/gpu/qwen2.5-coder-7b
+
+run_name: cp4_pilot_bird_qwen2.5-coder-7b
+data: {max_tasks: 100}
+features: {enabled: false}

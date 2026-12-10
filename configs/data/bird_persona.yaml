@@ -1,0 +1,18 @@
+# Second dataset: BIRD-Persona (Hill et al., EMNLP 2026 Industry Track), built on the
+# 1,534 verified BIRD development tasks. Each task has its original question plus a
+# business-style (novice) and a schema-explicit (expert) rewording with the same gold SQL.
+# Questions: gated Hugging Face file (evaluation only), saved by hand as
+# data/raw/bird_persona/dev.jsonl. Databases: BIRD's public dev.zip (checksummed).
+# See src/nl2sql_conf/bird_persona.py for the pairing and the pre-registered exclusions.
+data:
+  source: bird_persona
+  name: bird_persona
+  questions_file: bird_persona/dev.jsonl
+  sha256_questions: 67a5aceaa7e4eab0df43f0eb9734fb71aeb0b8608f7e7ef0b854de3652fb0c33   # exports/dev.jsonl, downloaded 2026-11-30
+  db_url: https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip
+  sha256_db_zip: cdd6d19faeb45a23970b98d3ef6c40a87987c95459c2cf12076897a60cf5a630
+  db_dir: bird_dev/dev_databases
+  gold_timeout_s: 30
+  variants: [novice, expert]      # pair sets: original -> novice, original -> expert
+  max_tasks: null                 # e.g. 100 for the pilot
+  perturbation_sets: [bird_novice, bird_expert]

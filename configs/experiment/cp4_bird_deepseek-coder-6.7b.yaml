@@ -1,0 +1,11 @@
+# BIRD-Persona: deepseek-coder-6.7b, all usable tasks, original vs novice and expert rewordings, greedy + features.
+defaults:
+  - base
+  - data/bird_persona
+  - prompt/zero_shot_fence_bird
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp4_bird_common
+  - model/gpu/deepseek-coder-6.7b
+
+run_name: cp4_bird_deepseek-coder-6.7b

@@ -1,0 +1,16 @@
+# Settings for BIRD-Persona runs, layered after _cp2_common.
+generation:
+  max_new_tokens: 320           # BIRD gold queries are longer than Spider's (CP2 used 192)
+
+evaluation:
+  timeout_s: 30                 # BIRD databases are larger than Spider's
+  gold_timeout_s: 300           # a few BIRD gold queries need minutes to fetch all rows
+  test_suite: {enabled: false}  # no distilled test suite exists for BIRD
+
+augment:
+  group_key: db_id              # as on Dr.Spider: folds by database (11 databases)
+  train_on: clean               # fit on original questions only, score all wordings
+
+analysis:
+  labels: [exec_ok]
+  cluster_key: spider_qid       # = BIRD question_id: bootstrap resamples tasks

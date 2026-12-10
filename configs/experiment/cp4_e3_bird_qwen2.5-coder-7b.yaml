@@ -1,0 +1,20 @@
+# BIRD-Persona sampling agreement: Qwen2.5-Coder-7B, k = 10, on novice pairs whose original the
+# greedy run answered correctly, capped at 300 originals (seeded) to fit the compute budget.
+defaults:
+  - base
+  - data/bird_persona
+  - prompt/zero_shot_fence_bird
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp4_bird_common
+  - model/gpu/qwen2.5-coder-7b
+
+run_name: cp4_e3_bird_qwen2.5-coder-7b
+
+sampling: {k: 10, temperature: 0.7, top_p: 0.95, prompts_per_batch: 8, k_chunk: 10}
+consistency: {greedy_run: cp4_bird_qwen2.5-coder-7b, timeout_s: 10, workers: auto,
+              sets: [bird_novice], max_tasks: 300}   # novice pairs (primary set), 300 originals
+features: {enabled: false}
+analysis:
+  confidence_metrics: [p_gm, p_min, seq_logprob, neg_entropy, sc_agree, sc_agree_tb, sc_majority, sc_neg_entropy]
+  calibrated_metrics: [p_gm, sc_agree, sc_majority]

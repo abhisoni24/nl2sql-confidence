@@ -1,0 +1,11 @@
+# BIRD-Persona: qwen2.5-coder-14b, all usable tasks, original vs novice and expert rewordings, greedy + features.
+defaults:
+  - base
+  - data/bird_persona
+  - prompt/zero_shot_fence_bird
+  - generation/greedy
+  - experiment/_cp2_common
+  - experiment/_cp4_bird_common
+  - model/gpu/qwen2.5-coder-14b
+
+run_name: cp4_bird_qwen2.5-coder-14b

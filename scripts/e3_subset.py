@@ -1,4 +1,11 @@
-"""CP3: restrict E3 sampling on Advising to the pairs whose anchor the greedy run got right.
+"""Restrict E3 sampling to the pairs whose original the greedy run got right.
+
+Optional limits in the E3 config: ``consistency.sets`` keeps only the named pair sets,
+and ``consistency.max_tasks`` keeps a seeded random sample of that many original
+questions (with all their kept pairs). Used for BIRD-Persona, where the full
+clean-correct set did not fit the compute budget.
+
+Advising (CP3):
 
 Sampling k = 10 answers per question took about 30 s per question for the 7B model on a
 24 GB GPU, so the full 2,823 Advising questions did not fit our compute budget. The flip
@@ -16,6 +23,7 @@ idempotent; run it after the greedy 7B Advising run is labeled and before E3 sam
 from __future__ import annotations
 
 import json
+import random
 import shutil
 import subprocess
 import sys
@@ -47,6 +55,14 @@ def main() -> None:
     ok = {r["uid"]: bool(r["exec_ok"]) for r in read_jsonl(greedy)}
     pairs = read_jsonl(pd / "pairs.full.jsonl")
     keep = [p for p in pairs if ok[p["clean_uid"]]]
+    sets = cfg.consistency.get("sets")
+    if sets:
+        keep = [p for p in keep if p["set_name"] in set(sets)]
+    cap = cfg.consistency.get("max_tasks")
+    if cap:
+        originals = sorted({p["clean_uid"] for p in keep})
+        chosen = set(random.Random(cfg.seed).sample(originals, min(int(cap), len(originals))))
+        keep = [p for p in keep if p["clean_uid"] in chosen]
     uids = {p["clean_uid"] for p in keep} | {p["perturbed_uid"] for p in keep}
     examples = [e for e in read_jsonl(pd / "examples.full.jsonl") if e["uid"] in uids]
     write_jsonl(pd / "examples.jsonl", examples)
@@ -55,10 +71,11 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / ".done_prepare").write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
     (out / "SUBSET_NOTE.md").write_text(
-        f"E3 on Advising is restricted to clean-correct pairs of the greedy run "
-        f"{cfg.consistency.greedy_run}: {len(keep)} pairs, {len(examples)} examples "
+        f"E3 is restricted to clean-correct pairs of the greedy run "
+        f"{cfg.consistency.greedy_run} (sets: {sets or 'all'}, cap on originals: {cap or 'none'}): "
+        f"{len(keep)} pairs, {len(examples)} examples "
         f"(full set: {len(pairs)} pairs). Reason: k = {cfg.sampling.k} sampling ran at about "
-        f"30 s per question on a 24 GB GPU, so the full set did not fit the compute budget. "
+        f"several seconds per question on a 24 GB GPU, so the full set did not fit the compute budget. "
         f"Flip AUROC is defined on clean-correct pairs, so it is unaffected; pooled "
         f"accuracy and ECE in this run describe the subset only.\n")
     log.info("E3 subset: %d of %d pairs, %d examples", len(keep), len(pairs), len(examples))
